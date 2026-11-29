@@ -5,7 +5,7 @@ import Ticks from './Ticks';
 
 export default function Industries() {
   return (
-    <Section id="industries" eyebrow="Industries" title="Strategies for your business">
+    <Section id="industries" icon="store" eyebrow="Industries" title="Strategies for your business">
       <div className="grid two">
         {social.industries.map(({ icon, name, goal, ideas, note }, index) => (
           <Reveal as="article" key={name} className="card" index={index}>

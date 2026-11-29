@@ -31,7 +31,6 @@ h1 { font-size: clamp(2.8rem, 7.5vw, 5.4rem); letter-spacing: -.03em; margin: 22
 .code { width: 100%; margin-top: 14px; padding: 14px; border-radius: 16px; background: rgba(0,0,0,.4); border: 1px solid rgba(255,255,255,.08); font: .74rem/1.7 ui-monospace, Menlo, monospace; }
 .code b { color: #c4a5ff; font-weight: 400; }
 .code em { color: #6ee7a8; font-style: normal; }
-.fake-btn { margin-top: auto; width: 100%; text-align: center; padding: 11px; border-radius: 14px; background: #3ddc84; color: #04120a; font-weight: 600; }
 .chip { position: absolute; padding: 9px 17px; border-radius: 14px; border: 1px solid var(--border); background: color-mix(in srgb, var(--bg) 65%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-weight: 600; font-size: .85rem; box-shadow: 0 12px 30px -10px rgba(0,0,0,.4); animation: float 5s ease-in-out infinite; }
 .c1 { top: 15%; left: 2%; }
 .c2 { top: 28%; right: 0; animation-delay: -1.2s; }
@@ -68,14 +67,13 @@ h1 { font-size: clamp(2.8rem, 7.5vw, 5.4rem); letter-spacing: -.03em; margin: 22
 
 .num { display: block; font: 700 2.6rem var(--head); color: var(--accent); opacity: .65; margin-bottom: 10px; }
 
-/* ----- Contact & footer ----- */
+/* ----- Contact ----- */
 .contact { text-align: center; padding: clamp(36px, 7vw, 80px) 24px; border-radius: 34px; border: 1px solid var(--border); background: linear-gradient(150deg, color-mix(in srgb, var(--accent) 14%, transparent), var(--surface) 45%, color-mix(in srgb, var(--accent-3) 18%, transparent)); }
 .contact h2 { margin-bottom: 16px; }
 #form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 640px; margin: 36px auto 0; text-align: left; }
 #form label { display: grid; gap: 6px; font-size: .88rem; }
 #form input, #form textarea { width: 100%; padding: 13px 16px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit; resize: vertical; }
 .full { grid-column: 1 / -1; }
-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-block: 34px; border-top: 1px solid var(--border); color: var(--muted); font-size: .88rem; }
 
 /* ----- Photos ----- */
 .photo { position: relative; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--border); }

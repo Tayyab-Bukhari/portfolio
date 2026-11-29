@@ -4,7 +4,7 @@ import { home } from '@/data/home';
 
 export default function Gallery() {
   return (
-    <Section id="moments" eyebrow="Beyond code" title="Moments">
+    <Section id="moments" icon="camera" eyebrow="Beyond code" title="Moments">
       <div className="gallery">
         {home.gallery.map(({ src, alt, caption, width, height }, index) => (
           <Reveal as="figure" key={src} className="photo" index={index}>

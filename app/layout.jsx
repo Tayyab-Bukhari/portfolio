@@ -9,6 +9,8 @@ import '@/styles/responsive.css';
 import '@/styles/social.css';
 import '@/styles/home.css';
 import '@/styles/bot.css';
+import '@/styles/footer.css';
+import '@/styles/background.css';
 
 export const viewport = { themeColor: '#070b14' };
 

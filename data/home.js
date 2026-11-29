@@ -6,7 +6,7 @@ export const home = {
     'React Native Developer',
     'Flutter Developer',
     'Android App Developer',
-    'iOS App Developer',
+    'IOS App Developer',
     'API Integration Specialist',
   ],
 
@@ -17,17 +17,17 @@ export const home = {
   ],
 
   skills: [
-    'React Native', 'Flutter', 'Dart', 'Android', 'iOS Development', 'Kotlin', 'Java', 'Android SDK',
+    'React Native', 'Flutter', 'Dart', 'Android', 'IOS Development', 'Kotlin', 'Java', 'Android SDK',
     'Jetpack Compose', 'Firebase', 'API Integration', 'Offline Database', 'Google AdMob', 'Git', 'UI / UX',
     'Performance Optimization', 'Testing & Validation', 'App Deployment',
     'Problem Solving', 'Design Thinking', 'Graphic Design', 'Digital Marketing',
   ],
 
   services: [
-    { icon: 'react', title: 'React Native App Development', text: 'One codebase for Android and iOS, from the first screen to store release.' },
-    { icon: 'flutter', title: 'Flutter App Development', text: 'Cross-platform apps in Flutter and Dart with a consistent interface on Android and iOS.' },
+    { icon: 'react', title: 'React Native App Development', text: 'One codebase for Android and IOS, from the first screen to store release.' },
+    { icon: 'flutter', title: 'Flutter App Development', text: 'Cross-platform apps in Flutter and Dart with a consistent interface on Android and IOS.' },
     { icon: 'android', title: 'Android App Development', text: 'Native apps in Kotlin or Java, including delivery, dating, chat and e-commerce apps.' },
-    { icon: 'apple', title: 'iOS App Development', text: 'Apps for iPhone, from interface design through testing and App Store release.' },
+    { icon: 'apple', title: 'IOS App Development', text: 'Apps for iPhone, from interface design through testing and App Store release.' },
     { icon: 'firebase', title: 'Firebase & API Integration', text: 'Connect your app to Firebase and REST APIs with dependable data flow.' },
     { icon: 'sqlite', title: 'Offline Database', text: 'Local storage so your app keeps useful data on the device.' },
     { icon: 'admob', title: 'Google AdMob Integration', text: 'Add Google ads to your app so it can earn revenue.' },
@@ -40,10 +40,10 @@ export const home = {
     {
       title: 'revDSM — Field Operations App',
       period: 'Latest project · React Native',
-      text: 'An enterprise field operations platform for direct-to-consumer home services organizations, built entirely in React Native and available on Android and iOS by invitation.',
-      tags: ['React Native', 'Android', 'iOS', 'Business'],
-      highlights: ['Built entirely in React Native', 'For direct-to-consumer home services', 'Android and iOS, available by invitation'],
-      badges: [{ icon: 'react', label: 'React Native' }, { icon: 'android', label: 'Android & iOS' }],
+      text: 'An enterprise field operations platform for direct-to-consumer home services organizations, built entirely in React Native and available on Android and IOS by invitation.',
+      tags: ['React Native', 'Android', 'IOS', 'Business'],
+      highlights: ['Built entirely in React Native', 'For direct-to-consumer home services', 'Android and IOS, available by invitation'],
+      badges: [{ icon: 'react', label: 'React Native' }, { icon: 'android', label: 'Android & IOS' }],
       mockup: 'field',
       colors: ['#34f5a6', '#0f766e'],
       links: [

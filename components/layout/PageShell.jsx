@@ -1,4 +1,5 @@
 import ChatBot from '@/components/common/ChatBot';
+import BackgroundFX from '@/components/effects/BackgroundFX';
 import CursorGlow from '@/components/effects/CursorGlow';
 import Header from './Header';
 import Footer from './Footer';
@@ -9,10 +10,11 @@ export default function PageShell({ className, links, switchTo, children }) {
     <div className={className}>
       <a className="skip" href="#main">Skip to content</a>
       <div className="aurora" aria-hidden="true"><span /><span /><span /></div>
+      <BackgroundFX scene={className} />
       <CursorGlow />
       <Header links={links} switchTo={switchTo} />
       <main id="main">{children}</main>
-      <Footer />
+      <Footer page={className} links={links} switchTo={switchTo} />
       <ChatBot />
     </div>
   );

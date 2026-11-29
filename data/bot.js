@@ -169,7 +169,7 @@ const apps = [
   serviceTopic('React Native App Development', ['react native', 'react', 'cross platform', 'hybrid']),
   serviceTopic('Flutter App Development', ['flutter', 'dart']),
   serviceTopic('Android App Development', ['android', 'kotlin', 'java', 'play store', 'google play']),
-  serviceTopic('iOS App Development', ['ios', 'iphone', 'ipad', 'app store', 'apple']),
+  serviceTopic('IOS App Development', ['ios', 'iphone', 'ipad', 'app store', 'apple']),
   serviceTopic('Firebase & API Integration', ['firebase', 'api', 'backend', 'integration', 'push notification']),
   serviceTopic('Offline Database', ['offline', 'database', 'sqlite', 'local storage']),
   serviceTopic('Google AdMob Integration', ['admob', 'in app ads', 'monetize', 'monetise', 'earn money']),

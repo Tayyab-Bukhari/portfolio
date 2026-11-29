@@ -4,7 +4,7 @@ import { home } from '@/data/home';
 
 export default function Education() {
   return (
-    <Section id="education" eyebrow="Learning" title="Education">
+    <Section id="education" icon="graduation" eyebrow="Learning" title="Education">
       <div className="grid four">
         {home.education.map(({ title, place, period }, index) => (
           <Reveal as="article" key={title} className="card" index={index}>

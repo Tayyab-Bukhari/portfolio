@@ -1,9 +1,9 @@
-import Reveal from '@/components/effects/Reveal';
 import Tilt from '@/components/effects/Tilt';
 import Section from '@/components/common/Section';
 import Tags from '@/components/common/Tags';
 import Icon from '@/components/common/Icon';
 import { home } from '@/data/home';
+import CaseStack from './CaseStack';
 import { mockups } from './Mockup';
 
 const number = (value) => String(value).padStart(2, '0');
@@ -32,11 +32,10 @@ export default function Projects() {
   const total = home.projects.length;
 
   return (
-    <Section id="projects" eyebrow="Selected work" title="Featured projects">
-      <div className="cases">
+    <Section id="projects" icon="rocket" eyebrow="Selected work" title="Featured projects">
+      <CaseStack>
         {home.projects.map(({ title, period, text, highlights, badges, tags, mockup, colors, links }, index) => (
-          <Reveal
-            as="article"
+          <article
             key={title}
             className="card case"
             style={{ '--i': index, '--after': total - 1 - index, '--c1': colors[0], '--c2': colors[1] }}
@@ -59,9 +58,11 @@ export default function Projects() {
               )}
             </div>
             <Preview title={title} mockup={mockup} badges={badges} link={links?.[0]} />
-          </Reveal>
+            {/* Dims the card as others cover it. */}
+            <i className="shade" aria-hidden="true" />
+          </article>
         ))}
-      </div>
+      </CaseStack>
     </Section>
   );
 }

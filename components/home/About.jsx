@@ -7,7 +7,7 @@ import { home } from '@/data/home';
 
 export default function About() {
   return (
-    <Section id="about" eyebrow="About me" title="Apps people enjoy using">
+    <Section id="about" icon="user" eyebrow="About me" title="Apps people enjoy using">
       <div className="bento">
         <Reveal as="article" className="card big">
           <h3>Who I am</h3>
@@ -18,7 +18,7 @@ export default function About() {
           <p>I like working in collaborative teams, solving problems proactively and learning continuously.</p>
         </Reveal>
         <Reveal as="figure" className="photo about-photo" index={1}>
-          <img src="/images/about.jpg" alt="Syed Tayyab Raza in a navy suit" width="800" height="1200" loading="lazy" />
+          <img src="/images/about-cutout.png" alt="Syed Tayyab Raza in a navy suit" width="726" height="1086" loading="lazy" />
         </Reveal>
         <Reveal as="article" className="card" index={2}>
           <span className="ico"><Icon name="pin" size="28px" /></span>
