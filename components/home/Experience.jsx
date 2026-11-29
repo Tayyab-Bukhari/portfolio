@@ -4,7 +4,7 @@ import { home } from '@/data/home';
 
 export default function Experience() {
   return (
-    <Section id="experience" eyebrow="Career" title="Experience">
+    <Section id="experience" icon="briefcase" eyebrow="Career" title="Experience">
       <ol className="timeline">
         {home.experience.map(({ role, meta, text }) => (
           <Reveal as="li" key={meta}>

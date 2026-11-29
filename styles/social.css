@@ -40,7 +40,7 @@
 .social h2::after { content: ''; display: block; width: 90px; height: 5px; margin-top: 14px; border-radius: 9px; background: var(--flow); background-size: 200% auto; transform-origin: left; transition: scale .9s .35s cubic-bezier(.2,.8,.2,1); animation: flow 4s linear infinite alternate; }
 .js .social h2.reveal:not(.in)::after { scale: 0 1; }
 .social .contact h2::after { margin-inline: auto; }
-.social .eyebrow { display: table; padding: 6px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); }
+.social .eyebrow { display: flex; padding: 6px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); }
 
 /* ----- Rotating headline word ----- */
 .rotator { display: grid; overflow: hidden; padding-block: .04em .1em; }
@@ -202,3 +202,6 @@
 }
 
 .social .dd-list li.active { background: var(--flow); color: #fff; }
+
+.social .eyebrow { padding: 5px 16px 5px 6px; width: max-content; }
+.social .eyebrow span { border-radius: 50%; background: var(--flow); color: #fff; width: 26px; height: 26px; font-size: .95rem; }

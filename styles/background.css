@@ -1,0 +1,64 @@
+/* Moving background behind each page (components/effects/BackgroundFX.jsx).
+   Only transform and opacity are animated, which keeps scrolling smooth. */
+
+.bgfx { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.bgfx i, .bgfx span { position: absolute; }
+
+/* ----- Logos and symbols floating upwards ----- */
+.drifter { will-change: translate, opacity; bottom: -70px; font: 700 var(--size) var(--head); line-height: 1; opacity: 0; animation: fx-rise var(--time) linear var(--delay) infinite; }
+.drifter b { display: block; font-weight: inherit; white-space: nowrap; animation: fx-sway calc(var(--time) / 4) ease-in-out var(--delay) infinite alternate; }
+.bgfx-dev .drifter { color: var(--accent-2); text-shadow: 0 0 18px var(--accent-2); }
+.bgfx-dev .drifter:nth-of-type(3n) { color: var(--accent); text-shadow: 0 0 18px var(--accent); }
+.bgfx-dev .drifter:nth-of-type(3n + 1) { color: var(--accent-3); text-shadow: 0 0 18px var(--accent-3); }
+.bgfx-social .drifter { color: var(--accent); }
+.bgfx-social .drifter:nth-of-type(3n) { color: var(--accent-2); }
+.bgfx-social .drifter:nth-of-type(3n + 1) { color: var(--accent-3); }
+.bgfx-social .drifter b { display: grid; place-items: center; width: calc(var(--size) * 2); height: calc(var(--size) * 2); border-radius: 50%; border: 1px solid currentColor; background: color-mix(in srgb, currentColor 10%, transparent); font-size: .85em; }
+
+/* ----- Comets ----- */
+.comet { width: 150px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--accent-2), transparent); opacity: 0; rotate: -35deg; animation: fx-comet var(--time) ease-in var(--delay) infinite; }
+.comet::before { content: ''; position: absolute; left: 0; top: -1.5px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 14px 3px var(--accent-2); }
+.bgfx .comet:nth-of-type(even) { background: linear-gradient(90deg, var(--accent), transparent); }
+
+/* ----- Twinkling stars ----- */
+.twinkle { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px 1px var(--accent); opacity: 0; animation: fx-twinkle var(--time) ease-in-out var(--delay) infinite; }
+.bgfx .twinkle:nth-of-type(even) { background: var(--accent-2); box-shadow: 0 0 10px 1px var(--accent-2); }
+
+/* ----- App page: neon floor grid rolling towards the viewer ----- */
+.horizon { position: absolute; left: -50%; right: -50%; bottom: 0; height: 34vh; overflow: hidden; transform: perspective(340px) rotateX(58deg); transform-origin: 50% 100%; -webkit-mask-image: linear-gradient(transparent, #000 75%); mask-image: linear-gradient(transparent, #000 75%); opacity: .3; }
+.horizon::before { content: ''; position: absolute; inset: -60px 0 0; background-image: linear-gradient(var(--accent-2) 1px, transparent 1px), linear-gradient(90deg, var(--accent-2) 1px, transparent 1px); background-size: 60px 60px; animation: fx-roll 2.4s linear infinite; }
+
+/* ----- Marketing page: ripples spreading like a broadcast ----- */
+.pulse-ring { left: 72%; top: 42%; width: 70vmax; height: 70vmax; margin: -35vmax; border-radius: 50%; border: 2px solid var(--accent); opacity: 0; animation: fx-ripple 12s ease-out var(--delay) infinite; }
+.bgfx .pulse-ring:nth-of-type(even) { border-color: var(--accent-3); }
+
+/* ----- Strength per theme ----- */
+.bgfx { --glow: .34; }
+[data-theme="light"] .bgfx { --glow: .26; }
+[data-theme="light"] .bgfx-dev .drifter { text-shadow: none; }
+[data-theme="light"] .horizon { opacity: .2; }
+
+@keyframes fx-rise {
+  0% { opacity: 0; translate: 0 0; rotate: -12deg; }
+  12%, 80% { opacity: var(--glow); }
+  100% { opacity: 0; translate: 0 calc(-100vh - 140px); rotate: 18deg; }
+}
+@keyframes fx-sway { to { transform: translateX(var(--sway)); } }
+@keyframes fx-comet {
+  0% { opacity: 0; translate: 0 0; }
+  4% { opacity: .9; }
+  22% { opacity: 0; translate: -520px 364px; }
+  100% { opacity: 0; translate: -520px 364px; }
+}
+@keyframes fx-twinkle { 50% { opacity: .75; scale: 1.5; } }
+@keyframes fx-roll { to { translate: 0 60px; } }
+@keyframes fx-ripple { 0% { scale: .05; opacity: .5; } 100% { scale: 1.2; opacity: 0; } }
+
+/* Fewer shapes on phones, to save battery and keep text clear. */
+@media (max-width: 760px) {
+  .bgfx .drifter:nth-of-type(even), .bgfx .twinkle:nth-of-type(n + 13), .bgfx .comet:nth-of-type(n + 4) { display: none; }
+  .bgfx { --glow: .24; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bgfx { display: none; }
+}

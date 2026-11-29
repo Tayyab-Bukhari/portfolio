@@ -32,6 +32,8 @@ section.wrap { padding-block: 90px; }
   color: transparent;
   animation: shine 6s linear infinite;
 }
+.eyebrow { display: flex; align-items: center; gap: 10px; }
+.eyebrow span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; background: color-mix(in srgb, var(--accent) 15%, transparent); font-size: 1.05rem; }
 .skip { position: fixed; left: 12px; top: -60px; z-index: 100; background: var(--accent); color: var(--on-accent); padding: 8px 14px; border-radius: 8px; }
 .skip:focus { top: 12px; }
 

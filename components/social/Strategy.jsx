@@ -6,7 +6,7 @@ import { social } from '@/data/social';
 export default function Strategy() {
   return (
     <>
-      <Section id="strategy" eyebrow="How I work" title="The client growth system">
+      <Section id="strategy" icon="trend" eyebrow="How I work" title="The client growth system">
         <ol className="timeline">
           {social.strategy.map(({ title, text }) => (
             <Reveal as="li" key={title}>
@@ -15,7 +15,7 @@ export default function Strategy() {
           ))}
         </ol>
       </Section>
-      <Section id="team" eyebrow="Full coverage" title="Every marketing role covered">
+      <Section id="team" icon="users" eyebrow="Full coverage" title="Every marketing role covered">
         <div className="grid three">
           {social.roles.map((role, index) => <IconCard key={role.title} {...role} index={index} />)}
         </div>

@@ -6,7 +6,7 @@ import Ticks from './Ticks';
 /** Game plan for each type of business. */
 export default function Playbooks() {
   return (
-    <Section id="playbooks" eyebrow="Playbooks" title="Growth playbooks for businesses worldwide">
+    <Section id="playbooks" icon="book" eyebrow="Playbooks" title="Growth playbooks for businesses worldwide">
       <Reveal as="p" className="intro">
         Find your business and see the game plan: the goal, the moves and the numbers to track.
       </Reveal>

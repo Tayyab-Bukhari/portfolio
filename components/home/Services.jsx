@@ -8,7 +8,7 @@ import { home } from '@/data/home';
 
 export default function Services() {
   return (
-    <Section id="services" eyebrow="Services" title="How I can help you">
+    <Section id="services" icon="phone" eyebrow="Services" title="How I can help you">
       <div className="grid three">
         {home.services.map((service, index) => <IconCard key={service.title} {...service} index={index} />)}
       </div>

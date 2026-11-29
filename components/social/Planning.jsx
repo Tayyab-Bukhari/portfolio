@@ -7,7 +7,7 @@ import Ticks from './Ticks';
 export default function Planning() {
   return (
     <>
-      <Section id="calendar" eyebrow="Content plan" title="Your week on social">
+      <Section id="calendar" icon="calendar" eyebrow="Content plan" title="Your week on social">
         <div className="week">
           {social.week.map(({ day, icon, type, where }, index) => (
             <Reveal as="article" key={day} className="card" index={index}>
@@ -20,7 +20,7 @@ export default function Planning() {
         </div>
       </Section>
 
-      <Section id="packages" eyebrow="Packages" title="Choose your level of support">
+      <Section id="packages" icon="package" eyebrow="Packages" title="Choose your level of support">
         <div className="grid three">
           {social.packages.map(({ name, for: audience, items, featured }, index) => (
             <Reveal as="article" key={name} className={`card package${featured ? ' featured' : ''}`} index={index}>
@@ -34,13 +34,13 @@ export default function Planning() {
         <p className="note">Every package is tailored to your business and goals. Ad spend is billed separately.</p>
       </Section>
 
-      <Section id="checklist" eyebrow="Getting started" title="What I need from you">
+      <Section id="checklist" icon="check" eyebrow="Getting started" title="What I need from you">
         <ul className="checklist">
           {social.checklist.map((item, index) => <Reveal as="li" key={item} index={index}>{item}</Reveal>)}
         </ul>
       </Section>
 
-      <Section id="faq" eyebrow="FAQ" title="Common questions">
+      <Section id="faq" icon="help" eyebrow="FAQ" title="Common questions">
         <div className="faq">
           {social.faq.map(({ q, a }, index) => (
             <Reveal as="details" key={q} className="card" index={index}>

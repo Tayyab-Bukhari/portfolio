@@ -33,6 +33,7 @@ export default function CursorFX() {
     let particles = [];
     let sparks = [];
     let tilted = null;
+    let scrolled = false;
     let frame;
 
     const resize = () => {
@@ -105,6 +106,9 @@ export default function CursorFX() {
       });
       context.globalAlpha = 1;
 
+      if (scrolled && mouse.seen) hover(document.elementFromPoint(mouse.x, mouse.y));
+      scrolled = false;
+
       if (mouse.seen) {
         trail.x += (mouse.x - trail.x) * 0.16;
         trail.y += (mouse.y - trail.y) * 0.16;
@@ -144,7 +148,8 @@ export default function CursorFX() {
       }
     };
     // Scrolling moves content under a still mouse.
-    const scroll = () => { if (mouse.seen) hover(document.elementFromPoint(mouse.x, mouse.y)); };
+    // Checked once per frame in draw(), because scroll events can arrive far more often.
+    const scroll = () => { scrolled = true; };
 
     const move = (event) => {
       if (!mouse.seen) {
