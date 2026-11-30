@@ -2,9 +2,14 @@
 
 import { useState } from 'react';
 import { site } from '@/data/site';
+import CountrySelect from './CountrySelect';
+import Dropdown from './Dropdown';
 
 // FormSubmit emails each submission to this address. The site needs no server of its own.
 const endpoint = `https://formsubmit.co/ajax/${site.contact.email}`;
+
+// Choices for "Best time to call", in the visitor's own time.
+const callTimes = ['Any time', 'Morning (9 AM – 12 PM)', 'Afternoon (12 – 5 PM)', 'Evening (5 – 9 PM)'].map((value) => ({ value }));
 
 /** Sends the visitor's message straight to the site owner's inbox. */
 export default function ContactForm({ subject = 'Project enquiry', messageLabel = 'Project details', children }) {
@@ -59,6 +64,21 @@ export default function ContactForm({ subject = 'Project enquiry', messageLabel 
     <form id="form" onSubmit={send}>
       <label>Your name<input name="name" required autoComplete="name" /></label>
       <label>Your email<input name="email" type="email" required autoComplete="email" /></label>
+      <label>
+        WhatsApp number
+        <input
+          name="WhatsApp number"
+          type="tel"
+          required
+          autoComplete="tel"
+          placeholder="+92 300 1234567"
+          pattern="\+?[0-9 \(\)\-]{7,20}"
+          title="Enter your number with the country code, for example +92 300 1234567"
+        />
+      </label>
+      <label>City<input name="City" required autoComplete="address-level2" maxLength={80} /></label>
+      <CountrySelect />
+      <Dropdown label="Best time to call (optional)" name="Best time to call" options={callTimes} placeholder="Select a time" required={false} />
       {children}
       <label className="full">{messageLabel}<textarea name="message" rows={4} required /></label>
       {/* Hidden from people. Spam bots fill it in, and FormSubmit then discards the message. */}

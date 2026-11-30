@@ -5,7 +5,6 @@ import ContactLinks from '@/components/common/ContactLinks';
 import Dropdown from '@/components/common/Dropdown';
 import { social } from '@/data/social';
 import { site } from '@/data/site';
-import CountrySelect from './CountrySelect';
 
 const clocks = [
   ['New York', 'America/New_York'],
@@ -27,8 +26,9 @@ export default function Contact() {
         <ContactLinks />
         {site.contact.email && (
           <ContactForm subject="Marketing audit request" messageLabel="Your goals">
-            <Dropdown label="Business type" name="Business type" options={social.businessTypes} placeholder="Select your business" />
-            <CountrySelect />
+            <div className="full">
+              <Dropdown label="Business type" name="Business type" options={social.businessTypes} placeholder="Select your business" />
+            </div>
             <label className="full">Page or store link<input name="Link" type="url" placeholder="https://" /></label>
           </ContactForm>
         )}

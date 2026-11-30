@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Icon from '@/components/common/Icon';
+import ContactMark from '@/components/common/ContactMark';
 import { home } from '@/data/home';
 import { social } from '@/data/social';
 import { site } from '@/data/site';
@@ -23,9 +24,6 @@ const pages = {
     items: social.platforms.map(({ name }) => name),
   },
 };
-
-// LinkedIn's logo is not in the icon library, so its "in" mark is written as text.
-const Mark = ({ icon }) => (icon === 'linkedin' ? <b className="icon in-mark" aria-hidden="true">in</b> : <Icon name={icon} />);
 
 /** Footer with a call to action, site links, services and contact details. */
 export default function Footer({ page = 'dev', links = [], switchTo }) {
@@ -56,7 +54,7 @@ export default function Footer({ page = 'dev', links = [], switchTo }) {
             <ul className="footer-social">
               {contacts.map(({ icon, label, href }) => (
                 <li key={icon}>
-                  <a href={href} aria-label={label} title={label} {...external(href)}><Mark icon={icon} /></a>
+                  <a href={href} aria-label={label} title={label} {...external(href)}><ContactMark icon={icon} /></a>
                 </li>
               ))}
             </ul>
@@ -79,7 +77,7 @@ export default function Footer({ page = 'dev', links = [], switchTo }) {
             <h3>Get in touch</h3>
             <ul className="footer-contact">
               {contacts.map(({ icon, label, href }) => (
-                <li key={icon}><a href={href} {...external(href)}><Mark icon={icon} /><span>{label}</span></a></li>
+                <li key={icon}><a href={href} {...external(href)}><ContactMark icon={icon} /><span>{label}</span></a></li>
               ))}
               <li><span className="footer-place"><Icon name="pin" /><span>Lahore, Pakistan · Working worldwide</span></span></li>
             </ul>

@@ -10,7 +10,7 @@ const plain = (text) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCas
  * Works with mouse, touch and keyboard, and submits its value with the form.
  * `options` are { value, icon? } objects.
  */
-export default function Dropdown({ label, name, options, placeholder, searchable, value, onChange }) {
+export default function Dropdown({ label, name, options, placeholder, searchable, value, onChange, required = true }) {
   const [own, setOwn] = useState('');
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -105,7 +105,7 @@ export default function Dropdown({ label, name, options, placeholder, searchable
           </span>
         </button>
 
-        {/* Hidden field: sends the value and makes the browser require a choice. */}
+        {/* Hidden field: sends the value and, if required, makes the browser ask for a choice. */}
         <input
           className="dd-proxy"
           name={name}
@@ -115,7 +115,7 @@ export default function Dropdown({ label, name, options, placeholder, searchable
           tabIndex={-1}
           aria-hidden="true"
           autoComplete="off"
-          required
+          required={required}
         />
 
         {open && (

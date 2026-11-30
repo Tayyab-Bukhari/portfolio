@@ -36,4 +36,5 @@
   .footer-grid { grid-template-columns: minmax(0, 1fr); gap: 30px; padding-block: 36px; }
 }
 
+/* LinkedIn's "in" mark, used here and in the contact section. */
 .in-mark { display: inline-block; width: 1em; font: 800 1em/1 var(--head); text-align: center; }

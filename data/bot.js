@@ -92,7 +92,7 @@ const general = [
     answer: (page) => ({
       text: page === 'social'
         ? 'Great! Share your page or store link, business type and main goal in the contact form to request a free audit.'
-        : 'Great! Describe your app idea, the platforms you need and your main features in the contact form. Tayyab will reply by email.',
+        : 'Great! Describe your app idea and add your WhatsApp number in the contact form, so Tayyab can arrange a call with you.',
       actions: reach,
     }),
   },
