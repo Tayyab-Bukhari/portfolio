@@ -25,10 +25,12 @@ export default function ContactForm({ subject = 'Project enquiry', messageLabel 
     setStatus('sending');
 
     try {
+      // Sent as ordinary form data. A JSON body would make the browser send a separate
+      // "preflight" request first, which is one more thing that can fail on a poor network.
       const response = await fetch(endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...fields, _subject: title, _template: 'table' }),
+        headers: { Accept: 'application/json' },
+        body: new URLSearchParams({ ...fields, _subject: title, _template: 'table' }),
         signal: AbortSignal.timeout(20000),
       });
       const result = await response.json();
@@ -37,7 +39,7 @@ export default function ContactForm({ subject = 'Project enquiry', messageLabel 
       setStatus('sent');
     } catch (error) {
       // The reason (for example, that the form still needs activation) shows in the browser console.
-      console.warn('Contact form:', error.message);
+      console.warn('Contact form:', error.name, error.message);
       setStatus('failed');
     }
   };
