@@ -6,7 +6,7 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/syed-tayyab-raza-android-app-developer/',
   contact: {
     phone: '+923024602104',
-    phoneLabel: '0302 4602104',
+    phoneLabel: '+92 302 4602104', // how the number is shown; keep the country code for overseas clients
     email: 'tayyabbukhari0@gmail.com', // contact form messages are sent here
     whatsapp: '923024602104', // country code + number, digits only
     github: '',
