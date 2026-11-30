@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { site } from '@/data/site';
 import ThemeToggle from './ThemeToggle';
+import Icon from '@/components/common/Icon';
 
 /** Navigation bar, mobile menu and scroll progress. */
 export default function Header({ links, switchTo }) {
@@ -46,7 +47,7 @@ export default function Header({ links, switchTo }) {
               {label}
             </a>
           ))}
-          <Link className="nav-switch" href={switchTo.href} prefetch={false}>{switchTo.label} ↗</Link>
+          <Link className="nav-switch" href={switchTo.href} prefetch={false}>{switchTo.label} <Icon name="external" /></Link>
         </nav>
         <div className="nav-actions">
           <ThemeToggle />
@@ -59,7 +60,7 @@ export default function Header({ links, switchTo }) {
             aria-controls="menu"
             onClick={() => setOpen(!open)}
           >
-            {open ? '✕' : '☰'}
+            <Icon name={open ? 'close' : 'menu'} />
           </button>
         </div>
       </header>

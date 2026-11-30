@@ -2,6 +2,7 @@ import MagneticLink from '@/components/effects/MagneticLink';
 import Reveal from '@/components/effects/Reveal';
 import Tilt from '@/components/effects/Tilt';
 import Stats from '@/components/common/Stats';
+import Icon from '@/components/common/Icon';
 import { social } from '@/data/social';
 import { site } from '@/data/site';
 import PlatformIcon from './PlatformIcon';
@@ -9,7 +10,8 @@ import PlatformIcon from './PlatformIcon';
 // Words that take turns in the headline. The animation in social.css expects four.
 const outcomes = ['clients', 'bookings', 'orders', 'calls'];
 
-const floating = ['📸 Reels', '🎯 Paid ads', '🍔 Uber Eats', '📈 Reporting'];
+const floating = [['film', 'Reels'], ['target', 'Paid ads'], ['ubereats', 'Uber Eats'], ['trend', 'Reporting']];
+const reactions = ['heart', 'like', 'chat', 'heart', 'sparkles'];
 
 export default function Hero() {
   return (
@@ -48,12 +50,14 @@ export default function Hero() {
             </li>
           ))}
         </ul>
-        {floating.map((chip, index) => (
-          <span key={chip} className={`chip c${index + 1}`} aria-hidden="true">{chip}</span>
+        {floating.map(([icon, label], index) => (
+          <span key={label} className={`chip c${index + 1}`} aria-hidden="true">
+            <Icon name={icon} size={icon === 'ubereats' ? '30px' : '17px'} /> {icon !== 'ubereats' && label}
+          </span>
         ))}
         <div className="hearts" aria-hidden="true">
-          {['❤️', '👍', '💬', '❤️', '✨'].map((emoji, index) => (
-            <span key={index} style={{ '--i': index }}>{emoji}</span>
+          {reactions.map((icon, index) => (
+            <span key={index} style={{ '--i': index }}><Icon name={icon} /></span>
           ))}
         </div>
       </Reveal>

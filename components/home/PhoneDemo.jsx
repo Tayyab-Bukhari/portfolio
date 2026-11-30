@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Tilt from '@/components/effects/Tilt';
+import Icon from '@/components/common/Icon';
 import { hasFinePointer, prefersReducedMotion } from '@/hooks/media';
 import { site } from '@/data/site';
 
@@ -103,10 +104,10 @@ export default function PhoneDemo() {
             <b>val</b>{' stack = listOf(\n    '}
             <em>"React Native"</em>{',\n    '}
             <em>"Flutter"</em>{', '}<em>"Kotlin"</em>{'\n  )\n  '}
-            <b>fun</b>{' build() = '}<em>"🚀"</em>{'\n}'}
+            <b>fun</b>{' build() = '}<em>"launch"</em>{'\n}'}
           </code>
         </pre>
-        <button type="button" className="run-btn" onClick={run} disabled={stage !== 'idle'}>Run ▶</button>
+        <button type="button" className="run-btn" onClick={run} disabled={stage !== 'idle'}>Run <Icon name="play" /></button>
 
         {stage === 'building' && (
           <div className="run-view building" role="status">
@@ -125,17 +126,17 @@ export default function PhoneDemo() {
             <div className="confetti" aria-hidden="true">
               {many(26).map((index) => <i key={index} style={{ '--n': index, '--x': `${((index * 47) % 220) - 110}px`, '--y': `${((index * 83) % 300) - 190}px` }} />)}
             </div>
-            <div className="rocket" aria-hidden="true">🚀</div>
+            <div className="rocket" aria-hidden="true"><Icon name="rocket" size="72px" /></div>
             <strong role="status">Your app is ready to launch!</strong>
             <p>Let’s turn your idea into a real one.</p>
-            <button type="button" className="go" onClick={go}>Start my project →</button>
+            <button type="button" className="go" onClick={go}>Start my project <Icon name="arrow" /></button>
             {count !== null && (
               <p className="countdown">
                 Opening the contact form in {count}s
                 <button type="button" onClick={() => setCount(null)}>Stay here</button>
               </p>
             )}
-            <button type="button" className="again" onClick={() => { setCount(null); setStage('idle'); }}>↺ Run again</button>
+            <button type="button" className="again" onClick={() => { setCount(null); setStage('idle'); }}><Icon name="replay" /> Run again</button>
           </div>
         )}
       </div>

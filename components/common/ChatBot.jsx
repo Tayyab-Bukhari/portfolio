@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { bot } from '@/data/bot';
+import Icon from './Icon';
 import { reply } from '@/hooks/bot';
 import { prefersReducedMotion, hasFinePointer } from '@/hooks/media';
 import { pageFor } from '@/hooks/theme';
@@ -88,7 +89,7 @@ export default function ChatBot() {
           <header className="bot-head">
             <span className="bot-avatar"><BotIcon /></span>
             <div><strong>{bot.name}</strong><small>{bot.tagline}</small></div>
-            <button type="button" onClick={close} aria-label="Close chat">✕</button>
+            <button type="button" onClick={close} aria-label="Close chat"><Icon name="close" /></button>
           </header>
 
           <div ref={log} className="bot-log" role="log" aria-live="polite">
@@ -124,7 +125,7 @@ export default function ChatBot() {
               maxLength={300}
               autoComplete="off"
             />
-            <button type="submit" disabled={!draft.trim() || typing} aria-label="Send">➤</button>
+            <button type="submit" disabled={!draft.trim() || typing} aria-label="Send"><Icon name="send" /></button>
           </form>
         </div>
       )}
@@ -137,7 +138,7 @@ export default function ChatBot() {
         aria-expanded={open}
         aria-label={open ? 'Close chat' : `Chat with ${bot.name}`}
       >
-        {open ? <span aria-hidden="true">✕</span> : <><BotIcon /><span>{bot.name}</span></>}
+        {open ? <Icon name="close" /> : <><BotIcon /><span>{bot.name}</span></>}
       </button>
     </div>
   );

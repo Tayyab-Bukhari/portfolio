@@ -12,7 +12,7 @@ const number = (value) => String(value).padStart(2, '0');
 function Preview({ title, mockup, badges, link }) {
   const Frame = link ? 'a' : 'div';
   const props = link
-    ? { href: link.url, target: '_blank', rel: 'noopener', 'data-cursor': 'Open ↗', 'aria-label': `${title} on ${link.label}` }
+    ? { href: link.url, target: '_blank', rel: 'noopener', 'data-cursor': 'Open', 'aria-label': `${title} on ${link.label}` }
     : { 'aria-hidden': true };
 
   return (
@@ -52,7 +52,7 @@ export default function Projects() {
               {links && (
                 <div className="cta">
                   {links.map(({ label, url }) => (
-                    <a key={url} className="btn primary" href={url} target="_blank" rel="noopener">{label} ↗</a>
+                    <a key={url} className="btn primary" href={url} target="_blank" rel="noopener">{label} <Icon name="external" /></a>
                   ))}
                 </div>
               )}

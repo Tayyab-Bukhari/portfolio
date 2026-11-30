@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
+import Icon from './Icon';
 
 // Lets "cote" find "Côte d'Ivoire" and "turkiye" find "Türkiye".
 const plain = (text) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -100,7 +101,7 @@ export default function Dropdown({ label, name, options, placeholder, searchable
           }}
         >
           <span id={`${id}-value`} className={chosen ? '' : 'dd-empty'}>
-            {chosen?.icon && <i aria-hidden="true">{chosen.icon}</i>}
+            {chosen?.icon && <i aria-hidden="true"><Icon name={chosen.icon} /></i>}
             {chosen ? chosen.value : placeholder}
           </span>
         </button>
@@ -156,7 +157,7 @@ export default function Dropdown({ label, name, options, placeholder, searchable
                   onMouseDown={(event) => event.preventDefault()}
                   onClick={() => pick(option)}
                 >
-                  {option.icon && <i aria-hidden="true">{option.icon}</i>}
+                  {option.icon && <i aria-hidden="true"><Icon name={option.icon} /></i>}
                   {option.value}
                 </li>
               ))}

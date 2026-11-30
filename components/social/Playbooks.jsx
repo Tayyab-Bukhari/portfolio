@@ -1,5 +1,6 @@
 import Reveal from '@/components/effects/Reveal';
 import Section from '@/components/common/Section';
+import Icon from '@/components/common/Icon';
 import { social } from '@/data/social';
 import Ticks from './Ticks';
 
@@ -13,7 +14,7 @@ export default function Playbooks() {
       <div className="grid three">
         {social.playbooks.map(({ icon, title, goal, plan, track }, index) => (
           <Reveal as="article" key={title} className="card playbook" index={index}>
-            <span className="ico">{icon}</span>
+            <span className="ico"><Icon name={icon} size="28px" /></span>
             <h3>{title}</h3>
             <p>Goal: {goal}</p>
             <Ticks items={plan} />

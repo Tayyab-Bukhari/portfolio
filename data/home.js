@@ -38,7 +38,7 @@ export const home = {
   // `mockup` picks a screen from components/home/Mockup.jsx; `colors` tint its card.
   projects: [
     {
-      title: 'revDSM — Field Operations App',
+      title: 'Field Operations Platform',
       period: 'Latest project · React Native',
       text: 'An enterprise field operations platform for direct-to-consumer home services organizations, built entirely in React Native and available on Android and IOS by invitation.',
       tags: ['React Native', 'Android', 'IOS', 'Business'],
@@ -52,7 +52,7 @@ export const home = {
       ],
     },
     {
-      title: 'RideArt — Social App',
+      title: 'Social Networking App',
       period: 'Preesoft · Android (Kotlin)',
       text: 'A social app built natively for Android in Kotlin. My work includes real-time notifications, in-app chat and a redesigned interface with Jetpack Compose.',
       tags: ['Kotlin', 'Jetpack Compose', 'Firebase', 'Chat'],

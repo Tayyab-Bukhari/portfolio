@@ -3,7 +3,7 @@ import Icon, { isIcon } from '@/components/common/Icon';
 // What drifts across each page: logo names from Icon.jsx, or short text symbols.
 const scenes = {
   dev: ['react', '</>', 'flutter', '{ }', 'android', '=>', 'apple', '( )', 'firebase', ';', 'dart', '[ ]'],
-  social: ['instagram', '♥', 'facebook', '✦', 'youtube', '#', 'x', '@', 'ubereats', '★', 'instagram', '♥'],
+  social: ['instagram', 'heart', 'facebook', 'sparkles', 'youtube', '#', 'x', '@', 'ubereats', 'star', 'instagram', 'like'],
 };
 
 // Fixed pseudo-random spread, so the server and the browser draw the same picture.

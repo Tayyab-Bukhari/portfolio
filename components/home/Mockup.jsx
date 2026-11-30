@@ -23,7 +23,7 @@ const Tiles = ({ items }) => (
 export const mockups = {
   field: (
     <>
-      <div className="m-head"><Icon name="react" /> revDSM</div>
+      <div className="m-head"><Icon name="react" /> Field Ops</div>
       <div className="m-map">
         <svg viewBox="0 0 160 120" preserveAspectRatio="none">
           <path d="M14 100 C40 96 34 56 68 62 S104 98 120 64 S128 24 148 18" />
@@ -36,7 +36,7 @@ export const mockups = {
   ),
   social: (
     <>
-      <div className="m-head"><Icon name="chat" /> RideArt</div>
+      <div className="m-head"><Icon name="chat" /> Social App</div>
       <div className="m-chat">
         <span className="bubble" /><span className="bubble mine" /><span className="bubble mid" />
         <span className="bubble mine short" />

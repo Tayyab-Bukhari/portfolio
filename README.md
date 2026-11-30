@@ -37,4 +37,5 @@ public/images/  Photos
 | Jobs, projects, skills, schools | `data/home.js` |
 | Platforms, packages, playbooks, FAQ | `data/social.js` |
 | Chatbot name, answers and keywords | `data/bot.js` |
+| Planner questions | `data/planner.js` |
 | Colours | `styles/home.css`, `styles/social.css`, `styles/variables.css` |
