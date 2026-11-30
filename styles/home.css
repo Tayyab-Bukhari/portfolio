@@ -312,3 +312,23 @@
 @keyframes confetti { 0% { translate: 0 0; opacity: 1; rotate: 0deg; } 75% { opacity: 1; } 100% { translate: var(--x) calc(var(--y) + 120px); opacity: 0; rotate: 540deg; } }
 @keyframes arrive-glow { 50% { box-shadow: 0 0 110px -10px var(--accent); } }
 .dev .phone .notch { z-index: 4; }
+
+/* ----- Hero phone follows the light and dark theme ----- */
+.dev .phone { --ph-frame: #12202f; --ph-glow: 20%; background: conic-gradient(from var(--turn), var(--accent), var(--ph-frame) 25%, var(--accent-2) 50%, var(--ph-frame) 75%, var(--accent)); box-shadow: 0 40px 90px -30px color-mix(in srgb, var(--accent-2) 55%, transparent); }
+[data-theme="light"] .dev .phone { --ph-frame: #c3d9df; --ph-glow: 15%; }
+.dev .screen, .dev .run-view { color: var(--text); background: radial-gradient(circle at 50% 0, color-mix(in srgb, var(--accent) var(--ph-glow), var(--bg)), var(--bg) 65%); }
+.dev .screen small, .dev .run-view p { color: var(--muted); }
+.dev .code { background: color-mix(in srgb, var(--text) 5%, var(--bg)); border-color: var(--border); }
+.dev .code b { color: var(--accent-3); }
+.dev .code em { color: var(--accent); }
+.dev .run-btn, .dev .live .go { background: linear-gradient(110deg, var(--accent), var(--accent-2)); color: var(--on-accent); animation-name: ph-pulse; }
+.dev .gauge { background: radial-gradient(closest-side, var(--bg) 76%, transparent 78%), conic-gradient(var(--accent) var(--done), var(--border) 0); box-shadow: 0 0 34px -6px var(--accent); }
+.dev .building li { color: var(--text); }
+.dev .building li::before { color: var(--accent-2); }
+.dev .building li.ok, .dev .building li.ok::before { color: var(--accent); }
+.dev .countdown button, .dev .live .again { color: var(--accent-2); }
+.dev .rocket .icon { color: var(--accent); filter: drop-shadow(0 0 18px color-mix(in srgb, var(--accent) 60%, transparent)); }
+.dev .avatar { background: conic-gradient(var(--accent), var(--accent-2), var(--accent-3), var(--accent)); animation-name: ph-glow; }
+[data-theme="light"] .dev .screen::after { background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent); }
+@keyframes ph-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent); } 100% { box-shadow: 0 0 0 14px transparent; } }
+@keyframes ph-glow { 50% { box-shadow: 0 0 34px -2px color-mix(in srgb, var(--accent) 65%, transparent); scale: 1.03; } }

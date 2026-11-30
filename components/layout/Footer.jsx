@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Icon from '@/components/common/Icon';
+import Logo from '@/components/common/Logo';
 import ContactMark from '@/components/common/ContactMark';
 import { home } from '@/data/home';
 import { social } from '@/data/social';
@@ -49,7 +50,7 @@ export default function Footer({ page = 'dev', links = [], switchTo }) {
 
         <div className="footer-grid">
           <div className="footer-brand">
-            <a className="logo" href="#home"><span className="logo-mark">{site.initials}</span> {site.name}</a>
+            <a className="logo" href="#home"><Logo /> {site.name}</a>
             <p>{about}</p>
             <ul className="footer-social">
               {contacts.map(({ icon, label, href }) => (
