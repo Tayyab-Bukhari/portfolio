@@ -1,5 +1,6 @@
 import PageShell from '@/components/layout/PageShell';
 import Marquee from '@/components/common/Marquee';
+import Planner from '@/components/common/Planner';
 import Contact from '@/components/social/Contact';
 import Hero from '@/components/social/Hero';
 import Industries from '@/components/social/Industries';
@@ -37,6 +38,7 @@ export default function SocialMediaPage() {
       <UberEats />
       <Strategy />
       <Playbooks />
+      <Planner page="social" />
       <Planning />
       <Contact />
     </PageShell>

@@ -1,5 +1,6 @@
 import Reveal from '@/components/effects/Reveal';
 import Section from '@/components/common/Section';
+import Icon from '@/components/common/Icon';
 import { social } from '@/data/social';
 import Ticks from './Ticks';
 
@@ -12,7 +13,7 @@ export default function Planning() {
           {social.week.map(({ day, icon, type, where }, index) => (
             <Reveal as="article" key={day} className="card" index={index}>
               <p className="date">{day}</p>
-              <span className="ico">{icon}</span>
+              <span className="ico"><Icon name={icon} size="28px" /></span>
               <h3>{type}</h3>
               <p>{where}</p>
             </Reveal>

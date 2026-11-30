@@ -44,7 +44,7 @@ export default function Footer({ page = 'dev', links = [], switchTo }) {
       <div className="wrap">
         <div className="footer-cta">
           <h2>{headline}</h2>
-          <a className="btn primary" href="#contact">{action} →</a>
+          <a className="btn primary" href="#contact">{action} <Icon name="arrow" /></a>
         </div>
 
         <div className="footer-grid">
@@ -64,7 +64,7 @@ export default function Footer({ page = 'dev', links = [], switchTo }) {
             <h3>Explore</h3>
             <ul>
               {links.map(({ id, label }) => <li key={id}><a href={`#${id}`}>{label}</a></li>)}
-              {switchTo && <li><Link href={switchTo.href} prefetch={false}>{switchTo.label} ↗</Link></li>}
+              {switchTo && <li><Link href={switchTo.href} prefetch={false}>{switchTo.label} <Icon name="external" /></Link></li>}
             </ul>
           </nav>
 
@@ -86,7 +86,7 @@ export default function Footer({ page = 'dev', links = [], switchTo }) {
 
         <div className="footer-bottom">
           <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
-          <a href="#home">Back to top ↑</a>
+          <a href="#home">Back to top <Icon name="up" /></a>
         </div>
       </div>
     </footer>

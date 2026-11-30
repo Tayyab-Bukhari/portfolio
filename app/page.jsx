@@ -1,5 +1,6 @@
 import PageShell from '@/components/layout/PageShell';
 import Marquee from '@/components/common/Marquee';
+import Planner from '@/components/common/Planner';
 import CursorFX from '@/components/effects/CursorFX';
 import About from '@/components/home/About';
 import Contact from '@/components/home/Contact';
@@ -35,6 +36,7 @@ export default function HomePage() {
       <About />
       <Services />
       <Projects />
+      <Planner page="dev" />
       <Experience />
       <Education />
       <Gallery />
