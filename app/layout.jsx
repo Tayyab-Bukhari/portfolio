@@ -36,7 +36,8 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
         />
       </head>
-      <body>
+      {/* Extensions such as Grammarly add attributes to <body> before React loads. */}
+      <body suppressHydrationWarning>
         {children}
         {/* Reports real visitors' page speed to the Vercel dashboard. */}
         <SpeedInsights />
