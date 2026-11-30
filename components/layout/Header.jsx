@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { site } from '@/data/site';
 import ThemeToggle from './ThemeToggle';
+import Logo from '@/components/common/Logo';
 import Icon from '@/components/common/Icon';
 
 /** Navigation bar, mobile menu and scroll progress. */
@@ -40,7 +41,7 @@ export default function Header({ links, switchTo }) {
     <>
       <div ref={progress} className="progress" aria-hidden="true" />
       <header className="nav">
-        <a className="logo" href="#home"><span className="logo-mark">{site.initials}</span> {site.shortName}</a>
+        <a className="logo" href="#home"><Logo /> {site.shortName}</a>
         <nav id="menu" aria-label="Main" className={open ? 'open' : ''}>
           {links.map(({ id, label }) => (
             <a key={id} href={`#${id}`} className={active === id ? 'active' : ''} onClick={() => setOpen(false)}>

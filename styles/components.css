@@ -11,7 +11,9 @@
   -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
 }
 .logo { display: flex; align-items: center; gap: 10px; font-family: var(--head); font-weight: 700; }
-.logo-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--on-accent); font-size: .85rem; }
+/* A quiet backdrop mixed from the page background, so it suits every theme. */
+.brand-mark { flex: none; border-radius: 50%; background: color-mix(in srgb, var(--accent-2) 16%, var(--bg)); border: 1px solid color-mix(in srgb, var(--accent-2) 30%, transparent); transition: border-color .3s; }
+.logo:hover .brand-mark { border-color: var(--accent); }
 #menu { display: flex; gap: 4px; }
 #menu a { padding: 7px 14px; border-radius: 999px; color: var(--muted); font-size: .92rem; transition: .25s; }
 #menu a:hover, #menu a.active { color: var(--text); background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); }
