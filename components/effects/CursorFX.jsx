@@ -17,6 +17,7 @@ export default function CursorFX() {
   const canvasRef = useRef(null);
   const ringRef = useRef(null);
   const dotRef = useRef(null);
+  const trailRef = useRef(null);
 
   useEffect(() => {
     if (!hasFinePointer() || prefersReducedMotion()) return undefined;
@@ -24,6 +25,8 @@ export default function CursorFX() {
     const ring = ringRef.current;
     const dot = dotRef.current;
     const page = canvas.parentElement;
+    const wake = trailRef.current;
+    const pen = wake.getContext('2d');
     const context = canvas.getContext('2d');
     if (!context) return undefined;
 
@@ -44,6 +47,9 @@ export default function CursorFX() {
       canvas.width = window.innerWidth * ratio;
       canvas.height = window.innerHeight * ratio;
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      wake.width = window.innerWidth * ratio;
+      wake.height = window.innerHeight * ratio;
+      pen.setTransform(ratio, 0, 0, ratio, 0, 0);
       const count = Math.min(46, Math.round((window.innerWidth * window.innerHeight) / 30000));
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * window.innerWidth,
@@ -149,6 +155,78 @@ export default function CursorFX() {
       }
     };
 
+    // ----- Comet trail behind the pointer: a tapered glowing tail plus little stars -----
+    const LIFE = 460; // how long a point of the tail stays visible (ms)
+    let tail = [];
+    let stars = [];
+    let tailFrame = 0;
+    let tints = [COLOURS[0], COLOURS[1], COLOURS[2]];
+    let tintsAt = 0;
+
+    const star = (x, y, size, colour, alpha) => {
+      pen.globalAlpha = alpha;
+      pen.fillStyle = colour;
+      pen.beginPath();
+      pen.moveTo(x, y - size);
+      pen.quadraticCurveTo(x, y, x + size, y);
+      pen.quadraticCurveTo(x, y, x, y + size);
+      pen.quadraticCurveTo(x, y, x - size, y);
+      pen.quadraticCurveTo(x, y, x, y - size);
+      pen.fill();
+    };
+
+    const drawTrail = (now) => {
+      // Follow the page's own accent colours, checked twice a second.
+      if (now - tintsAt > 500) {
+        tintsAt = now;
+        const look = getComputedStyle(page);
+        tints = ['--accent', '--accent-2', '--accent-3'].map((name, i) => look.getPropertyValue(name).trim() || COLOURS[i]);
+      }
+      pen.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      tail = tail.filter((point) => now - point.t < LIFE);
+      pen.lineCap = 'round';
+      pen.lineJoin = 'round';
+      for (let i = 1; i < tail.length; i += 1) {
+        const a = tail[i - 1];
+        const b = tail[i];
+        const age = (now - b.t) / LIFE;
+        const fade = 1 - age;
+        pen.strokeStyle = tints[age < 0.35 ? 0 : age < 0.7 ? 1 : 2];
+        pen.beginPath();
+        pen.moveTo(a.x, a.y);
+        pen.lineTo(b.x, b.y);
+        pen.globalAlpha = fade * 0.16;
+        pen.lineWidth = 3 + 15 * fade;
+        pen.stroke();
+        pen.globalAlpha = fade * 0.85;
+        pen.lineWidth = 1 + 4.5 * fade;
+        pen.stroke();
+      }
+      stars = stars.filter((s) => s.life > 0);
+      stars.forEach((s) => {
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vy += 0.02;
+        s.life -= 0.022;
+        star(s.x, s.y, s.size * (0.4 + s.life * 0.6), tints[s.tint], Math.max(s.life, 0));
+      });
+      pen.globalAlpha = 1;
+      if (tail.length || stars.length) tailFrame = requestAnimationFrame(drawTrail);
+      else {
+        tailFrame = 0;
+        pen.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      }
+    };
+    const leaveTrail = (x, y) => {
+      tail.push({ x, y, t: performance.now() });
+      if (tail.length > 60) tail.shift();
+      if (Math.random() < 0.28) {
+        stars.push({ x: x + (Math.random() - 0.5) * 10, y: y + (Math.random() - 0.5) * 10, vx: (Math.random() - 0.5) * 1.2, vy: Math.random() * 0.8 - 0.2, size: 3 + Math.random() * 4, life: 1, tint: Math.floor(Math.random() * 3) });
+        if (stars.length > 40) stars.shift();
+      }
+      if (!tailFrame) tailFrame = requestAnimationFrame(drawTrail);
+    };
+
     const untilt = () => {
       tilted?.style.removeProperty('--tx');
       tilted?.style.removeProperty('--ty');
@@ -198,6 +276,7 @@ export default function CursorFX() {
       mouse.x = event.clientX;
       mouse.y = event.clientY;
       dot.style.transform = `translate(${mouse.x}px, ${mouse.y}px)`;
+      leaveTrail(mouse.x, mouse.y);
 
       hover(event.target);
     };
@@ -233,6 +312,7 @@ export default function CursorFX() {
     document.documentElement.addEventListener('pointerleave', leave);
     return () => {
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(tailFrame);
       leave();
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', move);
@@ -246,6 +326,7 @@ export default function CursorFX() {
   return (
     <>
       <canvas ref={canvasRef} className="particles" aria-hidden="true" />
+      <canvas ref={trailRef} className="mouse-trail" aria-hidden="true" />
       <div ref={ringRef} className="cursor-ring" aria-hidden="true" />
       <div ref={dotRef} className="cursor-dot" aria-hidden="true" />
     </>

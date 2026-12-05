@@ -31,19 +31,20 @@
 
 /* ----- Cursor effects ----- */
 .particles { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.mouse-trail { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 199; pointer-events: none; }
 .cursor-ring, .cursor-dot { position: fixed; left: 0; top: 0; z-index: 200; pointer-events: none; opacity: 0; transition: opacity .3s; }
 .cursor-on .cursor-ring, .cursor-on .cursor-dot { opacity: 1; }
 .cursor-dot::before { content: ''; position: absolute; width: 7px; height: 7px; margin: -3.5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
-.cursor-ring::before { content: ''; position: absolute; width: 38px; height: 38px; left: -19px; top: -19px; border-radius: 50%; border: 1.5px solid var(--accent-2); transition: width .25s, height .25s, left .25s, top .25s, background .25s, scale .2s; }
+.cursor-ring::before { content: ''; position: absolute; width: 38px; height: 38px; left: -19px; top: -19px; border-radius: 50%; border: 1.5px solid var(--accent-2); opacity: 0; transition: width .25s, height .25s, left .25s, top .25s, background .25s, scale .2s; }
 .cursor-ring::after { content: attr(data-label); position: absolute; translate: -50% -50%; white-space: nowrap; font: 700 .8rem var(--head); color: var(--on-accent); opacity: 0; transition: opacity .2s; }
-.cursor-ring.on-link::before { width: 62px; height: 62px; left: -31px; top: -31px; background: color-mix(in srgb, var(--accent-2) 16%, transparent); }
-.cursor-ring.on-label::before { width: 86px; height: 86px; left: -43px; top: -43px; border-color: transparent; background: var(--accent); }
+.cursor-ring.on-link::before { width: 62px; height: 62px; left: -31px; top: -31px; background: color-mix(in srgb, var(--accent-2) 16%, transparent); opacity: 0; }
+.cursor-ring.on-label::before { width: 86px; height: 86px; left: -43px; top: -43px; border-color: transparent; background: var(--accent); opacity: 1; }
 .cursor-ring.on-label::after { opacity: 1; }
 .cursor-ring.pressed::before { scale: .75; }
 .cursor-on .cursor-dot.hide { opacity: 0; }
 
 @media (hover: none), (prefers-reduced-motion: reduce) {
-  .particles, .cursor-ring, .cursor-dot { display: none; }
+  .particles, .mouse-trail, .cursor-ring, .cursor-dot { display: none; }
 }
 
 /* ----- Type and headings ----- */
@@ -393,3 +394,12 @@
   .tool b { font-size: .76rem; overflow-wrap: anywhere; }
 }
 @media (prefers-reduced-motion: reduce) { .js .toolbox .tool { opacity: 1; scale: 1; transition: none; } }
+
+/* ----- Custom pointer: a gradient arrow in each page's colours (fine pointers only) ----- */
+@media (pointer: fine) {
+  .dev { cursor: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%2334f5a6%22/%3E%3Cstop offset=%22.55%22 stop-color=%22%2338d9ff%22/%3E%3Cstop offset=%221%22 stop-color=%22%238b7bff%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%22M5 3 L5 24 L10.5 19 L14.6 28.2 L18.4 26.5 L14.4 17.6 L21.8 17.6 Z%22 fill=%22none%22 stroke=%22%2338d9ff%22 stroke-opacity=%22.35%22 stroke-width=%224.5%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M5 3 L5 24 L10.5 19 L14.6 28.2 L18.4 26.5 L14.4 17.6 L21.8 17.6 Z%22 fill=%22url(%23g)%22 stroke=%22%2306121a%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M7.2 8.6 L7.2 19.2 L10.4 16.3%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.55%22 stroke-width=%221.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") 5 3, auto; }
+  .dev a, .dev button, .dev summary, .dev label[for], .dev [data-cursor], .dev .dd-list li, .dev .run-btn { cursor: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%2334f5a6%22/%3E%3Cstop offset=%22.55%22 stop-color=%22%2338d9ff%22/%3E%3Cstop offset=%221%22 stop-color=%22%238b7bff%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%22M5 3 L5 24 L10.5 19 L14.6 28.2 L18.4 26.5 L14.4 17.6 L21.8 17.6 Z%22 fill=%22none%22 stroke=%22%2338d9ff%22 stroke-opacity=%22.35%22 stroke-width=%224.5%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M5 3 L5 24 L10.5 19 L14.6 28.2 L18.4 26.5 L14.4 17.6 L21.8 17.6 Z%22 fill=%22url(%23g)%22 stroke=%22%2306121a%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M7.2 8.6 L7.2 19.2 L10.4 16.3%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.55%22 stroke-width=%221.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2225%22 cy=%2225%22 r=%225.2%22 fill=%22%2306121a%22 stroke=%22url(%23g)%22 stroke-width=%221.8%22/%3E%3Ccircle cx=%2225%22 cy=%2225%22 r=%221.8%22 fill=%22url(%23g)%22/%3E%3C/svg%3E") 5 3, pointer; }
+  .social { cursor: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%238b5cf6%22/%3E%3Cstop offset=%22.55%22 stop-color=%22%23ec4899%22/%3E%3Cstop offset=%221%22 stop-color=%22%2322d3ee%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%22M5 3 L5 24 L10.5 19 L14.6 28.2 L18.4 26.5 L14.4 17.6 L21.8 17.6 Z%22 fill=%22none%22 stroke=%22%23ec4899%22 stroke-opacity=%22.35%22 stroke-width=%224.5%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M5 3 L5 24 L10.5 19 L14.6 28.2 L18.4 26.5 L14.4 17.6 L21.8 17.6 Z%22 fill=%22url(%23g)%22 stroke=%22%2306121a%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M7.2 8.6 L7.2 19.2 L10.4 16.3%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.55%22 stroke-width=%221.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") 5 3, auto; }
+  .social a, .social button, .social summary, .social label[for], .social [data-cursor], .social .dd-list li, .social .run-btn { cursor: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%238b5cf6%22/%3E%3Cstop offset=%22.55%22 stop-color=%22%23ec4899%22/%3E%3Cstop offset=%221%22 stop-color=%22%2322d3ee%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%22M5 3 L5 24 L10.5 19 L14.6 28.2 L18.4 26.5 L14.4 17.6 L21.8 17.6 Z%22 fill=%22none%22 stroke=%22%23ec4899%22 stroke-opacity=%22.35%22 stroke-width=%224.5%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M5 3 L5 24 L10.5 19 L14.6 28.2 L18.4 26.5 L14.4 17.6 L21.8 17.6 Z%22 fill=%22url(%23g)%22 stroke=%22%2306121a%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M7.2 8.6 L7.2 19.2 L10.4 16.3%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.55%22 stroke-width=%221.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2225%22 cy=%2225%22 r=%225.2%22 fill=%22%2306121a%22 stroke=%22url(%23g)%22 stroke-width=%221.8%22/%3E%3Ccircle cx=%2225%22 cy=%2225%22 r=%221.8%22 fill=%22url(%23g)%22/%3E%3C/svg%3E") 5 3, pointer; }
+  .cursor-dot { display: none; }
+}
