@@ -34,7 +34,7 @@ export default function BackgroundFX({ scene }) {
       ))}
 
       {/* Streaks of light crossing the sky. */}
-      {many(6).map((index) => (
+      {many(3).map((index) => (
         <i
           key={index}
           className="comet"
@@ -47,7 +47,7 @@ export default function BackgroundFX({ scene }) {
         />
       ))}
 
-      {many(28).map((index) => (
+      {many(14).map((index) => (
         <i
           key={index}
           className="twinkle"

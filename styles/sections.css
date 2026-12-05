@@ -31,7 +31,7 @@ h1 { font-size: clamp(2.8rem, 7.5vw, 5.4rem); letter-spacing: -.03em; margin: 22
 .code { width: 100%; margin-top: 14px; padding: 14px; border-radius: 16px; background: rgba(0,0,0,.4); border: 1px solid rgba(255,255,255,.08); font: .74rem/1.7 ui-monospace, Menlo, monospace; }
 .code b { color: #c4a5ff; font-weight: 400; }
 .code em { color: #6ee7a8; font-style: normal; }
-.chip { position: absolute; padding: 9px 17px; border-radius: 14px; border: 1px solid var(--border); background: color-mix(in srgb, var(--bg) 65%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-weight: 600; font-size: .85rem; box-shadow: 0 12px 30px -10px rgba(0,0,0,.4); animation: float 5s ease-in-out infinite; }
+.chip { position: absolute; padding: 9px 17px; border-radius: 14px; border: 1px solid var(--border); background: color-mix(in srgb, var(--bg) 65%, transparent); font-weight: 600; font-size: .85rem; box-shadow: 0 12px 30px -10px rgba(0,0,0,.4); animation: float 5s ease-in-out infinite; }
 .c1 { top: 15%; left: 2%; }
 .c2 { top: 28%; right: 0; animation-delay: -1.2s; }
 .c3 { bottom: 25%; left: 0; animation-delay: -2.5s; }

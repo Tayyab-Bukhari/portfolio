@@ -137,7 +137,7 @@ export const home = {
         { src: '/images/projects/frjar-products.jpg', alt: 'Building materials listing in the construction app' },
         { src: '/images/projects/frjar-welcome.jpg', alt: 'Welcome screen of the construction app' },
       ],
-      colors: ['#fbbf24', '#9a3412'],
+      colors: ['#e6a700', '#12305f'],
       links: [
         { label: 'APKPure', url: 'https://apkpure.com/frjar/com.frjar.customer' },
       ],

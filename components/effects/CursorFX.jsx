@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import { hasFinePointer, prefersReducedMotion } from '@/hooks/media';
 
 const COLOURS = ['#34f5a6', '#38d9ff', '#8b7bff'];
-const LINK = 120; // particles closer than this are joined by a line
+const LINK = 110; // particles closer than this are joined by a line
 const REACH = 180; // how far the cursor's influence extends
 const pickColour = () => COLOURS[Math.floor(Math.random() * COLOURS.length)];
 
@@ -34,6 +34,9 @@ export default function CursorFX() {
     let sparks = [];
     let tilted = null;
     let scrolled = false;
+    let lastScroll = 0;
+    let lastDraw = 0;
+    let scope = null; // the one element whose depth effect follows the mouse
     let frame;
 
     const resize = () => {
@@ -41,7 +44,7 @@ export default function CursorFX() {
       canvas.width = window.innerWidth * ratio;
       canvas.height = window.innerHeight * ratio;
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
-      const count = Math.min(90, Math.round((window.innerWidth * window.innerHeight) / 17000));
+      const count = Math.min(46, Math.round((window.innerWidth * window.innerHeight) / 30000));
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * window.innerWidth,
         y: Math.random() * window.innerHeight,
@@ -68,7 +71,23 @@ export default function CursorFX() {
       context.fill();
     };
 
-    const draw = () => {
+    const draw = (now = performance.now()) => {
+      // The particles are drawn at about 30 frames a second, and not at all while the page is scrolling,
+      // so the browser keeps its time for scrolling itself.
+      const busy = now - lastScroll < 140;
+      if (!busy && now - lastDraw >= 32) {
+        lastDraw = now;
+        paint();
+      }
+      if (scrolled && !busy && mouse.seen) {
+        scrolled = false;
+        hover(document.elementFromPoint(mouse.x, mouse.y));
+      }
+      follow();
+      frame = requestAnimationFrame(draw);
+    };
+
+    const paint = () => {
       const { innerWidth: width, innerHeight: height } = window;
       const strength = document.documentElement.dataset.theme === 'light' ? 0.65 : 1;
       context.clearRect(0, 0, width, height);
@@ -89,8 +108,12 @@ export default function CursorFX() {
           line(p, mouse, p.colour, (1 - distance / REACH) * 0.7 * strength);
         }
         for (let j = i + 1; j < particles.length; j += 1) {
-          const gap = Math.hypot(p.x - particles[j].x, p.y - particles[j].y);
-          if (gap < LINK) line(p, particles[j], p.colour, (1 - gap / LINK) * 0.22 * strength);
+          const gx = p.x - particles[j].x;
+          const gy = p.y - particles[j].y;
+          if (gx * gx + gy * gy < LINK * LINK) {
+            const gap = Math.hypot(gx, gy);
+            line(p, particles[j], p.colour, (1 - gap / LINK) * 0.22 * strength);
+          }
         }
         circle(p.x, p.y, p.r, p.colour, 0.7 * strength);
       });
@@ -106,19 +129,24 @@ export default function CursorFX() {
       });
       context.globalAlpha = 1;
 
-      if (scrolled && mouse.seen) hover(document.elementFromPoint(mouse.x, mouse.y));
-      scrolled = false;
+    };
 
-      if (mouse.seen) {
-        trail.x += (mouse.x - trail.x) * 0.16;
-        trail.y += (mouse.y - trail.y) * 0.16;
-        ring.style.transform = `translate(${trail.x}px, ${trail.y}px)`;
-        depth.x += ((mouse.x / width - 0.5) - depth.x) * 0.06;
-        depth.y += ((mouse.y / height - 0.5) - depth.y) * 0.06;
-        page.style.setProperty('--px', depth.x.toFixed(4));
-        page.style.setProperty('--py', depth.y.toFixed(4));
+    // Ring and depth movement follow the mouse smoothly, and only write to the page while they are still moving.
+    const follow = () => {
+      if (!mouse.seen) return;
+      trail.x += (mouse.x - trail.x) * 0.16;
+      trail.y += (mouse.y - trail.y) * 0.16;
+      ring.style.transform = `translate(${trail.x}px, ${trail.y}px)`;
+      if (!scope) return;
+      const box = scope.getBoundingClientRect();
+      const goalX = (mouse.x - box.left) / box.width - 0.5;
+      const goalY = (mouse.y - box.top) / box.height - 0.5;
+      if (Math.abs(goalX - depth.x) > 0.0008 || Math.abs(goalY - depth.y) > 0.0008) {
+        depth.x += (goalX - depth.x) * 0.1;
+        depth.y += (goalY - depth.y) * 0.1;
+        scope.style.setProperty('--px', depth.x.toFixed(4));
+        scope.style.setProperty('--py', depth.y.toFixed(4));
       }
-      frame = requestAnimationFrame(draw);
     };
 
     const untilt = () => {
@@ -130,6 +158,15 @@ export default function CursorFX() {
     // Updates the ring and card tilt for whatever is under the cursor.
     const hover = (element) => {
       const target = element instanceof Element ? element : null;
+      // Depth movement only runs inside the phone previews, so the rest of the page is never restyled.
+      const inside = target?.closest('.hero-visual, .visual') || null;
+      if (inside !== scope) {
+        scope?.style.removeProperty('--px');
+        scope?.style.removeProperty('--py');
+        scope = inside;
+        depth.x = 0;
+        depth.y = 0;
+      }
       const labelled = target?.closest('[data-cursor]');
       ring.dataset.label = labelled?.dataset.cursor || '';
       ring.classList.toggle('on-label', Boolean(labelled));
@@ -149,7 +186,7 @@ export default function CursorFX() {
     };
     // Scrolling moves content under a still mouse.
     // Checked once per frame in draw(), because scroll events can arrive far more often.
-    const scroll = () => { scrolled = true; };
+    const scroll = () => { scrolled = true; lastScroll = performance.now(); };
 
     const move = (event) => {
       if (!mouse.seen) {
@@ -179,11 +216,15 @@ export default function CursorFX() {
       mouse.y = -999;
       mouse.seen = false;
       page.classList.remove('cursor-on');
+      scope?.style.removeProperty('--px');
+      scope?.style.removeProperty('--py');
+      scope = null;
       untilt();
     };
 
     resize();
-    draw();
+    paint();
+    frame = requestAnimationFrame(draw);
     window.addEventListener('resize', resize);
     window.addEventListener('pointermove', move, { passive: true });
     window.addEventListener('scroll', scroll, { passive: true });

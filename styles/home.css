@@ -54,7 +54,7 @@
 .dev .contact h2::after { margin-inline: auto; }
 
 /* ----- Cards: lit border follows the cursor, card tilts towards it ----- */
-.dev .card { -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.dev .card { background-color: color-mix(in srgb, var(--surface) 70%, var(--bg)); }
 .dev .card::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), var(--accent), var(--accent-2) 35%, transparent 70%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .3s; pointer-events: none; }
 .dev .card:hover::before { opacity: 1; }
 .dev .card::after { background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 217, 255, .14), transparent 70%); }
@@ -90,9 +90,11 @@
 .dev .contact.reveal.in { animation: turn 7s linear infinite; }
 
 /* ----- Projects: stacking showcase cards ----- */
+/* --enter eases once from 0 to 1 when a card arrives. The shrink and dimming of covered cards are written straight to the card (CaseStack.jsx), so scrolling never restyles the card's contents. */
+@property --enter { syntax: '<number>'; inherits: true; initial-value: 1; }
 /* The space between cards gives each one time on screen before the next arrives. */
 .cases { display: flex; flex-direction: column; gap: clamp(40px, 18vh, 180px); }
-.card.case { position: sticky; top: calc(88px + var(--i) * 14px); display: grid; grid-template-columns: 1.05fr .95fr; gap: 36px; align-items: stretch; min-height: 560px; padding: 20px; border-radius: 32px; border-color: color-mix(in srgb, var(--c1) 35%, transparent); background: linear-gradient(135deg, color-mix(in srgb, var(--c1) 11%, var(--bg)), var(--bg) 55%); transform: scale(calc(1 - var(--depth, 0) * .04)); transform-origin: 50% 0; will-change: transform; }
+.card.case { position: sticky; top: calc(88px + var(--i) * 14px); display: grid; grid-template-columns: 1.05fr .95fr; gap: 36px; align-items: stretch; min-height: 560px; padding: 20px; border-radius: 32px; border-color: color-mix(in srgb, var(--c1) 35%, transparent); background: linear-gradient(135deg, color-mix(in srgb, var(--c1) 11%, var(--bg)), var(--bg) 55%); transform-origin: 50% 0; will-change: transform; --enter: 1; transition: --enter 1.1s cubic-bezier(.2,.8,.2,1), border-color .3s, translate .3s; }
 /* Keeps the stacked edges visible at the end of the list. */
 .card.case { margin-bottom: calc(var(--after) * 14px); }
 .dev .card.case { -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 -18px 50px -30px rgba(0, 0, 0, .7); }
@@ -114,7 +116,7 @@
 
 .visual { position: relative; z-index: 1; display: grid; place-items: center; min-height: 460px; overflow: hidden; border-radius: 24px; background: radial-gradient(circle at 50% 40%, var(--c1), var(--c2) 75%); }
 .visual::before { content: ''; position: absolute; inset: -44px 0 0 -44px; background-image: radial-gradient(rgba(255, 255, 255, .28) 1px, transparent 1.5px); background-size: 22px 22px; animation: pan 12s linear infinite; }
-.halo { position: absolute; width: 330px; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(rgba(255, 255, 255, .55), transparent 30%, rgba(255, 255, 255, .3) 55%, transparent 80%, rgba(255, 255, 255, .55)); filter: blur(34px); will-change: rotate; animation: spin 7s linear infinite; }
+.halo { position: absolute; width: 330px; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(rgba(255, 255, 255, .55), transparent 30%, rgba(255, 255, 255, .3) 55%, transparent 80%, rgba(255, 255, 255, .55)); -webkit-mask-image: radial-gradient(closest-side, #000 25%, transparent 100%); mask-image: radial-gradient(closest-side, #000 25%, transparent 100%); will-change: rotate; animation: spin 7s linear infinite; }
 .orbit-line { position: absolute; width: 390px; aspect-ratio: 1; border-radius: 50%; border: 1px dashed rgba(255, 255, 255, .45); animation: spin 36s linear infinite; }
 .visual .mini { position: relative; width: 230px; height: 410px; overflow: hidden; box-shadow: 0 40px 70px -20px rgba(0, 0, 0, .65), 0 0 0 1px rgba(255, 255, 255, .2); translate: calc(var(--px, 0) * 18px) calc(var(--py, 0) * 18px + (1 - var(--enter, 1)) * 160px); scale: 1; transition: transform .25s ease-out, scale .45s cubic-bezier(.2,.8,.2,1); }
 .visual:hover .mini { scale: 1.05; }
@@ -123,7 +125,8 @@
 .f2 { bottom: 14%; right: 5%; animation-delay: -2.4s; transform: translate(calc(var(--px, 0) * -56px + (1 - var(--enter, 1)) * 120px), calc(var(--py, 0) * -56px)); }
 
 /* ----- Scroll choreography, driven by CaseStack.jsx ----- */
-.shade { position: absolute; inset: 0; z-index: 3; border-radius: inherit; background: var(--bg); opacity: min(.8, calc(var(--depth, 0) * .42)); pointer-events: none; will-change: opacity; }
+.shade { position: absolute; inset: 0; z-index: 3; border-radius: inherit; background: var(--bg); opacity: 0; pointer-events: none; will-change: opacity; }
+.cases.armed .case:not(.in) { --enter: 0; }
 .case .info > * { opacity: var(--enter, 1); translate: 0 calc((1 - var(--enter, 1)) * var(--lift, 30px)); }
 .case .info > :nth-child(2) { --lift: 46px; }
 .case .info > :nth-child(3) { --lift: 62px; }
@@ -350,3 +353,6 @@
 
 /* Equal card heights and a steady pile: each layer under the top card shrinks a little, up to three. */
 .cases:not(.flat) .card.case { min-height: var(--case-h, 0px); }
+
+/* While the page is scrolling, the small looping animations in the project cards rest, so every frame goes to scrolling. */
+.cases.scrolling .case *, .cases.scrolling .case *::before, .cases.scrolling .case *::after { animation-play-state: paused !important; }
