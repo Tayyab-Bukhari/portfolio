@@ -436,3 +436,23 @@
 .tool-sub { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; margin-top: 2px; font: 700 .72rem 'Inter', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .tool-sub::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 .tool-sub:not(:first-child) { margin-top: 10px; }
+
+/* Phones: a project's store buttons share one line. */
+@media (max-width: 960px) {
+  .case .cta { flex-wrap: nowrap; gap: 8px; }
+  .case .cta .btn { flex: 1 1 0; min-width: 0; padding: 11px 8px; font-size: .86rem; white-space: nowrap; }
+  .case .cta .btn .icon { margin-left: .25em; }
+}
+@media (max-width: 360px) { .case .cta .btn { font-size: .78rem; padding-inline: 5px; } }
+
+/* Phones and tablets: project cards are an ordinary list, so only a small gap is needed between them. */
+@media (max-width: 960px) {
+  .cases, .cases.flat { gap: 22px; }
+}
+
+/* Phones: Hire me and GitHub share the first row, and View my work spans the full width below. */
+@media (max-width: 560px) {
+  .hero .cta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .hero .cta .btn { width: 100%; padding-inline: 10px; }
+  .hero .cta .btn:nth-child(2) { grid-column: 1 / -1; order: 3; }
+}
