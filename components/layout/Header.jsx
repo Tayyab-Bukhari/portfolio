@@ -1,17 +1,26 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { site } from '@/data/site';
 import ThemeToggle from './ThemeToggle';
 import Logo from '@/components/common/Logo';
 import Icon from '@/components/common/Icon';
 
-/** Navigation bar, mobile menu and scroll progress. */
+// One outline icon per section, so the menu reads like an app's tab bar.
+const ICONS = {
+  about: 'user', services: 'layers', projects: 'rocket', experience: 'briefcase', contact: 'send',
+  industries: 'building', ubereats: 'utensils', strategy: 'compass', playbooks: 'list',
+};
+
+/**
+ * Navigation: a floating "app dock" on large screens and a bottom tab bar on phones.
+ * A glowing marker slides to the section you are reading, and a thin bar shows scroll progress.
+ */
 export default function Header({ links, switchTo }) {
-  const [open, setOpen] = useState(false);
   const [active, setActive] = useState('');
   const progress = useRef(null);
+  const dock = useRef(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -26,45 +35,59 @@ export default function Header({ links, switchTo }) {
       });
       setActive(current);
     };
-    const onKey = (event) => { if (event.key === 'Escape') setOpen(false); };
 
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('keydown', onKey);
     onScroll();
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('keydown', onKey);
-    };
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  // Slide the marker under the current link.
+  useLayoutEffect(() => {
+    const place = () => {
+      const box = dock.current;
+      const link = box?.querySelector('a.active');
+      if (!box) return;
+      if (!link) {
+        box.classList.remove('marked');
+        return;
+      }
+      box.style.setProperty('--x', `${link.offsetLeft}px`);
+      box.style.setProperty('--y', `${link.offsetTop}px`);
+      box.style.setProperty('--w', `${link.offsetWidth}px`);
+      box.style.setProperty('--h', `${link.offsetHeight}px`);
+      box.classList.add('marked');
+    };
+    place();
+    window.addEventListener('resize', place);
+    document.fonts?.ready.then(place);
+    return () => window.removeEventListener('resize', place);
+  }, [active]);
 
   return (
     <>
       <div ref={progress} className="progress" aria-hidden="true" />
       <header className="nav">
         <a className="logo" href="#home"><Logo /> {site.shortName}</a>
-        <nav id="menu" aria-label="Main" className={open ? 'open' : ''}>
-          {links.map(({ id, label }) => (
-            <a key={id} href={`#${id}`} className={active === id ? 'active' : ''} onClick={() => setOpen(false)}>
-              {label}
-            </a>
-          ))}
-          <Link className="nav-switch" href={switchTo.href} prefetch={false}>{switchTo.label} <Icon name="external" /></Link>
-        </nav>
         <div className="nav-actions">
           <ThemeToggle />
-          <button
-            id="burger"
-            className="icon-btn"
-            type="button"
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            aria-expanded={open}
-            aria-controls="menu"
-            onClick={() => setOpen(!open)}
-          >
-            <Icon name={open ? 'close' : 'menu'} />
-          </button>
         </div>
       </header>
+      <nav id="menu" aria-label="Main">
+        <div ref={dock} className="dock">
+          <span className="dock-marker" aria-hidden="true" />
+          {links.map(({ id, label }) => (
+            <a key={id} href={`#${id}`} className={active === id ? 'active' : ''} aria-current={active === id ? 'true' : undefined}>
+              <Icon name={ICONS[id] || 'sparkles'} />
+              <span>{label}</span>
+            </a>
+          ))}
+          <Link className="nav-switch" href={switchTo.href} prefetch={false}>
+            <Icon name="sparkles" />
+            <span className="long">{switchTo.label}</span>
+            <span className="short">{switchTo.label.split(' ')[0]}</span>
+          </Link>
+        </div>
+      </nav>
     </>
   );
 }

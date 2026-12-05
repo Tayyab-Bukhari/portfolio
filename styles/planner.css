@@ -35,9 +35,6 @@
 .logo-tile > .icon { color: inherit !important; }
 .btn .icon { margin-left: .35em; }
 .icon-btn { display: inline-grid; place-items: center; }
-#burger { display: none; }
-@media (max-width: 960px) { #burger { display: inline-grid; } }
-html:not(.js) #burger { display: none; }
 [data-theme="dark"] .to-dark, [data-theme="light"] .to-light { display: none; }
 .hearts .icon { color: var(--accent-2); fill: color-mix(in srgb, var(--accent-2) 35%, transparent); }
 .rocket .icon { color: #34f5a6; filter: drop-shadow(0 0 18px rgba(52, 245, 166, .6)); }
