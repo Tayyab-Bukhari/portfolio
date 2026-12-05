@@ -82,6 +82,16 @@ const general = [
     answer: () => ({ text: `You can chat with Tayyab on WhatsApp at ${contact.phoneLabel}.`, actions: [toWhatsApp, toContact].filter(Boolean) }),
   },
   {
+    id: 'github',
+    boost: 1,
+    words: ['github', 'git hub', 'source code', 'code samples', 'repositories', 'repos', 'open source'],
+    answer: () => ({
+      text: 'Some of the code is shared publicly on GitHub, including the salon and quiz apps in the projects section.',
+      actions: [{ label: 'GitHub profile', href: site.contact.github }].filter((action) => action.href),
+      chips: ['Projects'],
+    }),
+  },
+  {
     id: 'linkedin',
     words: ['linkedin profile', 'your linkedin', 'resume', 'cv', 'curriculum'],
     answer: () => ({ text: 'Tayyab’s work history is on this site and on LinkedIn.', actions: [{ label: 'LinkedIn profile', href: site.linkedin }] }),
@@ -188,6 +198,9 @@ const apps = [
   },
   projectTopic('Field Operations', ['field operations', 'field ops', 'field app']),
   projectTopic('Social Networking', ['social networking', 'social app', 'chat app']),
+  projectTopic('Lifemaster', ['lifemaster', 'life master', 'reminder app', 'reminders app', 'productivity app', 'student app', 'habit']),
+  projectTopic('Salon Management', ['salon app', 'salon management', 'barber', 'barbar', 'booking app', 'slot booking']),
+  projectTopic('Quiz Game', ['quiz', 'quiz game', 'trivia', 'quiz app', 'game app', 'admob']),
   projectTopic('Frjar', ['frjar', 'construction app']),
   projectTopic('Period Tracker', ['period tracker', 'ovulation', 'cycle tracker']),
   projectTopic('Device Info', ['device info', 'cpu app', 'diagnostic app']),

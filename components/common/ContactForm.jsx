@@ -98,7 +98,7 @@ export default function ContactForm({ subject = 'Project enquiry', messageLabel 
       <CountrySelect />
       <Dropdown label="Best time to call (optional)" name="Best time to call" options={callTimes} placeholder="Select a time" required={false} />
       {children}
-      <label className="full">{messageLabel}<textarea ref={message} name="message" rows={6} required /></label>
+      <label className="full">{messageLabel}<textarea ref={message} name="message" rows={4} required /></label>
       {/* Hidden from people. Spam bots fill it in, and FormSubmit then discards the message. */}
       <input className="trap" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <button className="btn primary full" type="submit" disabled={status === 'sending'}>

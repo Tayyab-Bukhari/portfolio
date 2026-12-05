@@ -7,10 +7,9 @@ export default function ContactLinks() {
   const { phone, phoneLabel, email, whatsapp, github, playStore, cv } = site.contact;
   const details = [
     ['linkedin', 'LinkedIn', site.name, site.linkedin],
-    ['mail', 'Email me', email, email && `mailto:${email}`],
+    ['github', 'GitHub', 'Tayyab-Bukhari', github],
     ['call', 'Call me', phoneLabel, phone && `tel:${phone}`],
     ['whatsapp', 'WhatsApp me', phone === `+${whatsapp}` ? phoneLabel : `+${whatsapp}`, whatsapp && `https://wa.me/${whatsapp}`],
-    ['layers', 'GitHub', 'View my code', github],
     ['phone', 'Google Play', 'View my apps', playStore],
     ['book', 'My CV', 'Download', cv],
   ].filter(([, , , href]) => href);
@@ -21,7 +20,10 @@ export default function ContactLinks() {
     <>
       <div className="my-details">
         <h3>My contact details</h3>
-        <p>Reach me, {site.name}, directly:</p>
+        <p>
+          Reach me, {site.name}, directly
+          {email && <>: <a className="detail-email" href={`mailto:${email}`}>{email}</a></>}
+        </p>
         <ul>
           {details.map(([icon, title, value, href]) => (
             <li key={title}>

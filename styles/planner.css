@@ -49,3 +49,6 @@ html:not(.js) #burger { display: none; }
 
 /* Buttons do not inherit the text colour by themselves. */
 button.btn.ghost { color: var(--text); }
+
+/* Icon at the start of a button label. */
+.btn .icon:first-child { margin: 0 .45em 0 0; }
