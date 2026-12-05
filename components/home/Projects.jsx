@@ -3,13 +3,14 @@ import Section from '@/components/common/Section';
 import Tags from '@/components/common/Tags';
 import Icon from '@/components/common/Icon';
 import { home } from '@/data/home';
+import { site } from '@/data/site';
 import CaseStack from './CaseStack';
 import { mockups } from './Mockup';
 
 const number = (value) => String(value).padStart(2, '0');
 
 /** Phone preview with floating labels. Opens the store page when the project has one. */
-function Preview({ title, mockup, badges, link }) {
+function Preview({ title, mockup, shots, badges, link }) {
   const Frame = link ? 'a' : 'div';
   const props = link
     ? { href: link.url, target: '_blank', rel: 'noopener', 'data-cursor': 'Open', 'aria-label': `${title} on ${link.label}` }
@@ -19,7 +20,13 @@ function Preview({ title, mockup, badges, link }) {
     <Frame className="visual" {...props}>
       <span className="halo" />
       <span className="orbit-line" />
-      <Tilt className="mini">{mockups[mockup]}</Tilt>
+      {shots ? (
+        <div className="shots">
+          {shots.map(({ src, alt }, index) => <img key={src} className={`shot s${index + 1}`} src={src} alt={link ? '' : alt} width="390" height="844" loading="lazy" />)}
+        </div>
+      ) : (
+        <Tilt className="mini">{mockups[mockup]}</Tilt>
+      )}
       {badges.map(({ icon, label }, index) => (
         <span key={label} className={`float depth f${index + 1}`}><Icon name={icon} /> {label}</span>
       ))}
@@ -34,7 +41,7 @@ export default function Projects() {
   return (
     <Section id="projects" icon="rocket" eyebrow="Selected work" title="Featured projects">
       <CaseStack>
-        {home.projects.map(({ title, period, text, highlights, badges, tags, mockup, colors, links }, index) => (
+        {home.projects.map(({ title, period, text, highlights, badges, tags, mockup, shots, colors, links }, index) => (
           <article
             key={title}
             className="card case"
@@ -51,18 +58,23 @@ export default function Projects() {
               <Tags items={tags} />
               {links && (
                 <div className="cta">
-                  {links.map(({ label, url }) => (
-                    <a key={url} className="btn primary" href={url} target="_blank" rel="noopener">{label} <Icon name="external" /></a>
+                  {links.map(({ label, icon, url }) => (
+                    <a key={url} className="btn primary" href={url} target="_blank" rel="noopener">{icon && <Icon name={icon} />} {label} <Icon name="external" /></a>
                   ))}
                 </div>
               )}
             </div>
-            <Preview title={title} mockup={mockup} badges={badges} link={links?.[0]} />
+            <Preview title={title} mockup={mockup} shots={shots} badges={badges} link={links?.[0]} />
             {/* Dims the card as others cover it. */}
             <i className="shade" aria-hidden="true" />
           </article>
         ))}
       </CaseStack>
+      {site.contact.github && (
+        <p className="more-work">
+          There is more code on <a href={site.contact.github} target="_blank" rel="noopener"><Icon name="github" /> GitHub</a>.
+        </p>
+      )}
     </Section>
   );
 }

@@ -37,6 +37,7 @@ export default function Footer({ page = 'dev', links = [], switchTo }) {
     phone && { icon: 'call', label: phoneLabel, href: `tel:${phone}` },
     whatsapp && { icon: 'whatsapp', label: 'WhatsApp', href: `https://wa.me/${whatsapp}` },
     site.linkedin && { icon: 'linkedin', label: 'LinkedIn', href: site.linkedin },
+    site.contact.github && { icon: 'github', label: 'GitHub', href: site.contact.github },
   ].filter(Boolean);
   const external = (href) => (href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {});
 

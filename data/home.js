@@ -35,7 +35,8 @@ export const home = {
     { icon: 'wrench', title: 'Bug Fixing & Optimization', text: 'Find and fix bugs in your existing mobile app, then test and tune it.' },
   ],
 
-  // `mockup` picks a screen from components/home/Mockup.jsx; `colors` tint its card.
+  // `mockup` picks a drawn screen from components/home/Mockup.jsx; `shots` shows real screenshots instead.
+  // `colors` tint the card.
   projects: [
     {
       title: 'Field Operations Platform',
@@ -44,7 +45,11 @@ export const home = {
       tags: ['React Native', 'Android', 'IOS', 'Business'],
       highlights: ['Built entirely in React Native', 'For direct-to-consumer home services', 'Android and IOS, available by invitation'],
       badges: [{ icon: 'react', label: 'React Native' }, { icon: 'android', label: 'Android & IOS' }],
-      mockup: 'field',
+      shots: [
+        { src: '/images/projects/field-map.jpg', alt: 'Map of jobs in the field operations app' },
+        { src: '/images/projects/field-leads.jpg', alt: 'Recent leads in the field operations app' },
+        { src: '/images/projects/field-jobs.jpg', alt: 'Job tracker in the field operations app' },
+      ],
       colors: ['#34f5a6', '#0f766e'],
       links: [
         { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.revdsm' },
@@ -54,14 +59,70 @@ export const home = {
     {
       title: 'Social Networking App',
       period: 'Preesoft · Android (Kotlin)',
-      text: 'A social app built natively for Android in Kotlin. My work includes real-time notifications, in-app chat and a redesigned interface with Jetpack Compose.',
+      text: 'A social app for car enthusiasts, built natively for Android in Kotlin. Members share rides, organise meet-ups and browse a marketplace of cars, parts and services. My work includes real-time notifications, in-app chat and a redesigned interface with Jetpack Compose.',
       tags: ['Kotlin', 'Jetpack Compose', 'Firebase', 'Chat'],
-      highlights: ['Real-time notifications', 'In-app chat', 'Interface redesigned with Jetpack Compose'],
+      highlights: ['Real-time notifications', 'In-app chat', 'Interface redesigned with Jetpack Compose', 'Feed, meet-ups and a marketplace for car enthusiasts'],
       badges: [{ icon: 'chat', label: 'Live chat' }, { icon: 'bell', label: 'Notifications' }],
-      mockup: 'social',
+      shots: [
+        { src: '/images/projects/social-tour.jpg', alt: 'The Tour feed of the social app' },
+        { src: '/images/projects/social-shop.jpg', alt: 'The marketplace of the social app' },
+        { src: '/images/projects/social-meetups.jpg', alt: 'The meet-ups list of the social app' },
+      ],
       colors: ['#a78bfa', '#5b21b6'],
       links: [
         { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.rideart.prod' },
+      ],
+    },
+    {
+      title: 'Lifemaster — Reminder App',
+      period: 'IOS app · Released April 2022',
+      text: 'A life management and productivity app for students on IOS. Colour-coded modules bring homework, timetable, calendar, reminders, notes, habits and creative projects together in one place, with a Today page that shows what is done and what is left.',
+      tags: ['IOS', 'Productivity', 'Reminders', 'Students'],
+      highlights: ['Recurring, colour-coded reminders linked to tasks', 'Homework, timetable and calendar in one place', 'Habit tracking by week, month and year', 'Notes and long-term creative projects'],
+      badges: [{ icon: 'bell', label: 'Reminders' }, { icon: 'calendar', label: 'Calendar' }],
+      shots: [
+        { src: '/images/projects/lifemaster-home.jpg', alt: 'Home screen of the reminder app with its colour-coded modules' },
+        { src: '/images/projects/lifemaster-today.jpg', alt: 'The Today page listing tasks to do and tasks done' },
+        { src: '/images/projects/lifemaster-habits.jpg', alt: 'The habits page showing weekly progress' },
+      ],
+      colors: ['#d946ef', '#86198f'],
+      links: [
+        { label: 'Website', icon: 'external', url: 'https://lifemasterapp.com/' },
+        { label: 'App Store', icon: 'apple', url: 'https://apps.apple.com/us/app/lifemaster-app/id1609220788' },
+      ],
+    },
+    {
+      title: 'Salon Management App',
+      period: 'Dec 2026 · Demo project · React Native',
+      text: 'A salon app for Pakistan covering slot booking, a live queue, visit reminders, walk-ins, billing and staff commission, with four user roles and an admin portal. One React Native codebase serves Android, IOS and web. It runs on sample data and is not yet connected to a real server.',
+      tags: ['React Native', 'Expo', 'TypeScript', 'Demo'],
+      highlights: ['Slot booking, live queue and visit reminders', 'Reception billing with Cash, JazzCash and Easypaisa', 'Staff commission and owner earnings', 'Clean Architecture with Jest and Maestro tests'],
+      badges: [{ icon: 'calendar', label: 'Slot booking' }, { icon: 'users', label: 'Four roles' }],
+      shots: [
+        { src: '/images/projects/salon-queue.png', alt: 'Live queue screen of the salon app' },
+        { src: '/images/projects/salon-booking.png', alt: 'Slot booking screen of the salon app' },
+        { src: '/images/projects/salon-billing.png', alt: 'Billing screen of the salon app' },
+      ],
+      colors: ['#5b8def', '#1e3a6e'],
+      links: [
+        { label: 'GitHub', icon: 'github', url: 'https://github.com/Tayyab-Bukhari/barbar-app' },
+      ],
+    },
+    {
+      title: 'Quiz Game App',
+      period: 'Dec 2026 · Learning project · React Native',
+      text: 'A fast, colourful trivia game where players answer against the clock, earn coins and unlock levels across eight categories. Built to practise Firebase, sign-in and AdMob. The screenshots use Google’s test ads.',
+      tags: ['React Native', 'Expo', 'Firebase', 'AdMob', 'TypeScript'],
+      highlights: ['Eight categories served from Firebase Firestore', 'Email and Google sign-in, with progress saved to your account', 'Coins, lifelines, daily rewards and a leaderboard', 'Three themes and every AdMob ad format'],
+      badges: [{ icon: 'target', label: 'Timed levels' }, { icon: 'star', label: 'Coins and stars' }],
+      shots: [
+        { src: '/images/projects/quiz-play.png', alt: 'A question in the quiz game' },
+        { src: '/images/projects/quiz-home.png', alt: 'Home screen of the quiz game' },
+        { src: '/images/projects/quiz-night.png', alt: 'The quiz game in its night theme' },
+      ],
+      colors: ['#fb923c', '#9a3412'],
+      links: [
+        { label: 'GitHub', icon: 'github', url: 'https://github.com/Tayyab-Bukhari/QuizBazaar' },
       ],
     },
     {
@@ -71,18 +132,32 @@ export const home = {
       tags: ['Android', 'Marketplace', 'Services', 'Real Estate'],
       highlights: ['Material purchases and equipment rentals', 'Consultant hiring and maintenance services', 'Real estate browsing'],
       badges: [{ icon: 'layers', label: 'Materials' }, { icon: 'home', label: 'Real estate' }],
-      mockup: 'construction',
+      shots: [
+        { src: '/images/projects/frjar-explore.jpg', alt: 'Home screen of the construction app with featured products' },
+        { src: '/images/projects/frjar-products.jpg', alt: 'Building materials listing in the construction app' },
+        { src: '/images/projects/frjar-welcome.jpg', alt: 'Welcome screen of the construction app' },
+      ],
       colors: ['#fbbf24', '#9a3412'],
+      links: [
+        { label: 'APKPure', url: 'https://apkpure.com/frjar/com.frjar.customer' },
+      ],
     },
     {
       title: 'Period Tracker & Ovulation',
       period: 'Jan – Apr 2024',
-      text: 'Blood: Period & Cycle Tracker is a science-backed app that gives users personalised insights into their menstrual cycle.',
-      tags: ['Android', 'Health', 'Personalisation'],
-      highlights: ['Science-backed app', 'Personalised menstrual cycle insights'],
+      text: 'A period, ovulation and fertility tracker that predicts upcoming periods and fertile windows, lets users log moods and symptoms, and gives personalised insights into their menstrual cycle, even when it is irregular.',
+      tags: ['Android', 'Health', 'Personalisation', 'Predictions'],
+      highlights: ['Period, ovulation and fertile-window predictions', 'Mood and symptom logging', 'Personalised insights, even for irregular cycles'],
       badges: [{ icon: 'chart', label: 'Insights' }, { icon: 'calendar', label: 'Cycle' }],
-      mockup: 'cycle',
+      shots: [
+        { src: '/images/projects/cycle-overview.jpg', alt: 'Cycle overview screen of the period tracker' },
+        { src: '/images/projects/cycle-symptoms.jpg', alt: 'Mood and symptom logging screen' },
+        { src: '/images/projects/cycle-calendar.jpg', alt: 'Calendar showing logged and predicted periods' },
+      ],
       colors: ['#fb7185', '#9d174d'],
+      links: [
+        { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.smnway.periodtracker' },
+      ],
     },
     {
       title: 'Device Info: Check System, CPU',
@@ -91,8 +166,15 @@ export const home = {
       tags: ['Android', 'Diagnostics', 'Real-time data'],
       highlights: ['System and CPU details', 'Memory and battery status', 'Real-time sensor information'],
       badges: [{ icon: 'cpu', label: 'CPU' }, { icon: 'battery', label: 'Battery' }],
-      mockup: 'device',
+      shots: [
+        { src: '/images/projects/device-apps.jpg', alt: 'Installed apps list in the device info app' },
+        { src: '/images/projects/device-widgets.jpg', alt: 'Widget settings of the device info app' },
+        { src: '/images/projects/device-monitor.jpg', alt: 'Live CPU, memory, battery and temperature widget on a home screen' },
+      ],
       colors: ['#38d9ff', '#1e40af'],
+      links: [
+        { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.vijay.deviceinfo' },
+      ],
     },
   ],
 

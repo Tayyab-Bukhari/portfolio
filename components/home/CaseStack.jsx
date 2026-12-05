@@ -5,6 +5,7 @@ import { prefersReducedMotion } from '@/hooks/media';
 
 const clamp = (value) => Math.min(Math.max(value, 0), 1);
 const easeOut = (value) => 1 - (1 - value) ** 3;
+const DEPTH_LIMIT = 3; // layers beyond this look the same
 const SMOOTHING = 0.13; // share of the remaining distance covered each frame (lower = softer)
 
 /** Moves the card highlight to follow the mouse. */
@@ -49,7 +50,8 @@ export default function CaseStack({ children }) {
 
       return cards.map((card, i) => ({
         enter: easeOut(clamp((height - boxes[i].top) / (height * 0.6))),
-        depth: cover.slice(i + 1).reduce((sum, value) => sum + value, 0),
+        // Only the first few layers shrink, so a long pile stays a neat deck.
+        depth: Math.min(cover.slice(i + 1).reduce((sum, value) => sum + value, 0), DEPTH_LIMIT),
         offScreen: boxes[i].bottom < 0 || boxes[i].top > height,
       }));
     };
@@ -89,6 +91,10 @@ export default function CaseStack({ children }) {
     // Stack only if every card fits on screen below its resting position.
     const fit = () => {
       list.classList.remove('flat');
+      // Give every card the height of the tallest, so their edges line up in the pile.
+      list.style.removeProperty('--case-h');
+      const tallest = Math.max(...cards.map((card) => card.offsetHeight));
+      if (getComputedStyle(cards[0]).position === 'sticky') list.style.setProperty('--case-h', `${tallest}px`);
       const tooTall = cards.some((card) => {
         const style = getComputedStyle(card);
         return style.position === 'sticky' && parseFloat(style.top) + card.offsetHeight > window.innerHeight - 8;

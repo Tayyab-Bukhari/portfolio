@@ -23,6 +23,11 @@ export default function Hero() {
         <Reveal className="cta" index={4}>
           <MagneticLink className="btn primary" href="#contact">Hire me</MagneticLink>
           <MagneticLink className="btn ghost" href="#projects">View my work</MagneticLink>
+          {site.contact.github && (
+            <MagneticLink className="btn ghost" href={site.contact.github} target="_blank" rel="noopener">
+              <Icon name="github" /> GitHub
+            </MagneticLink>
+          )}
         </Reveal>
         <Stats items={home.stats} />
       </div>
