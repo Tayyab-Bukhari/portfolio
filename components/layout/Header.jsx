@@ -51,11 +51,6 @@ export default function Header({ links, switchTo }) {
           <Link className="nav-switch" href={switchTo.href} prefetch={false}>{switchTo.label} <Icon name="external" /></Link>
         </nav>
         <div className="nav-actions">
-          {site.contact.github && (
-            <a className="icon-btn" href={site.contact.github} target="_blank" rel="noopener" aria-label="My GitHub profile" title="GitHub">
-              <Icon name="github" />
-            </a>
-          )}
           <ThemeToggle />
           <button
             id="burger"
