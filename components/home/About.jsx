@@ -1,7 +1,6 @@
 import Reveal from '@/components/effects/Reveal';
 import Clock from '@/components/common/Clock';
 import Section from '@/components/common/Section';
-import Tags from '@/components/common/Tags';
 import Icon from '@/components/common/Icon';
 import { home } from '@/data/home';
 
@@ -31,9 +30,24 @@ export default function About() {
           <p>BS Computer Science, Government College University, Faisalabad</p>
           <p>Certification: Android Development</p>
         </Reveal>
-        <Reveal as="article" className="card wide" index={4}>
-          <h3>Toolbox</h3>
-          <Tags items={home.skills} />
+        <Reveal as="article" className="card wide toolbox" index={4}>
+          <h3><Icon name="wrench" /> Toolbox</h3>
+          <p className="toolbox-lead">What I build with, every day.</p>
+          <div className="toolbox-groups">
+            {home.toolbox.map(({ icon, title, wide, items }, group) => (
+              <section key={title} className={`tool-group${wide ? ' wide-group' : ''}`}>
+                <h4><Icon name={icon} /> {title}</h4>
+                <ul>
+                  {items.map(({ name, icon: logo, color }, index) => (
+                    <li key={name} className="tool" style={{ '--tc': color, '--n': group * 3 + index }}>
+                      <span className="tool-ico"><Icon name={logo} size="22px" /></span>
+                      <b>{name}</b>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
         </Reveal>
       </div>
     </Section>

@@ -23,6 +23,42 @@ export const home = {
     'Problem Solving', 'Design Thinking', 'Graphic Design', 'Digital Marketing',
   ],
 
+  // The toolbox section. `color` tints each tile; `icon` is a logo or outline icon from components/common.
+  toolbox: [
+    { icon: 'phone', title: 'Mobile apps', wide: true, items: [
+      { name: 'React Native', icon: 'react', color: '#61dafb' },
+      { name: 'Flutter', icon: 'flutter', color: '#42a5f5' },
+      { name: 'Dart', icon: 'dart', color: '#00b4ab' },
+      { name: 'Android', icon: 'android', color: '#3ddc84' },
+      { name: 'IOS Development', icon: 'apple', color: 'var(--text)' },
+      { name: 'Kotlin', icon: 'kotlin', color: '#a97bff' },
+      { name: 'Java', icon: 'java', color: '#f89820' },
+      { name: 'Jetpack Compose', icon: 'jetpack', color: '#4285f4' },
+    ] },
+    { icon: 'layers', title: 'Data & backend', items: [
+      { name: 'Firebase', icon: 'firebase', color: '#ffca28' },
+      { name: 'API Integration', icon: 'route', color: '#22d3ee' },
+      { name: 'Offline Database', icon: 'sqlite', color: '#4aa3df' },
+    ] },
+    { icon: 'rocket', title: 'Earn & ship', items: [
+      { name: 'Google AdMob', icon: 'admob', color: '#ea4335' },
+      { name: 'App Deployment', icon: 'googleplay', color: '#34a853' },
+      { name: 'Android SDK', icon: 'package', color: '#3ddc84' },
+    ] },
+    { icon: 'check', title: 'Quality & workflow', items: [
+      { name: 'Git', icon: 'git', color: '#f05032' },
+      { name: 'Testing & Validation', icon: 'tick', color: '#34f5a6' },
+      { name: 'Performance Optimization', icon: 'timer', color: '#fbbf24' },
+    ] },
+    { icon: 'palette', title: 'Design & growth', items: [
+      { name: 'UI / UX', icon: 'palette', color: '#d946ef' },
+      { name: 'Graphic Design', icon: 'pen', color: '#fb7185' },
+      { name: 'Design Thinking', icon: 'bulb', color: '#fbbf24' },
+      { name: 'Digital Marketing', icon: 'trend', color: '#38d9ff' },
+      { name: 'Problem Solving', icon: 'target', color: '#a78bfa' },
+    ] },
+  ],
+
   services: [
     { icon: 'react', title: 'React Native App Development', text: 'One codebase for Android and IOS, from the first screen to store release.' },
     { icon: 'flutter', title: 'Flutter App Development', text: 'Cross-platform apps in Flutter and Dart with a consistent interface on Android and IOS.' },
