@@ -26,29 +26,34 @@ export const home = {
   // The toolbox section. `color` tints each tile; `icon` is a logo or outline icon from components/common.
   toolbox: [
     { icon: 'phone', title: 'Mobile apps', wide: true, items: [
-      { name: 'React Native', icon: 'react', color: '#61dafb' },
-      { name: 'Flutter', icon: 'flutter', color: '#42a5f5' },
-      { name: 'Dart', icon: 'dart', color: '#00b4ab' },
+      { sub: 'Frameworks & platforms', name: 'React Native', icon: 'react', color: '#61dafb' },
       { name: 'Android', icon: 'android', color: '#3ddc84' },
+      { name: 'Flutter', icon: 'flutter', color: '#42a5f5' },
       { name: 'IOS Development', icon: 'apple', color: 'var(--text)' },
+      { name: 'Jetpack Compose', icon: 'jetpack', color: '#4285f4' },
+      { name: 'Android SDK', icon: 'package', color: '#3ddc84' },
+      { sub: 'Languages', name: 'Dart', icon: 'dart', color: '#00b4ab' },
       { name: 'Kotlin', icon: 'kotlin', color: '#a97bff' },
       { name: 'Java', icon: 'java', color: '#f89820' },
-      { name: 'Jetpack Compose', icon: 'jetpack', color: '#4285f4' },
+      { name: 'TypeScript', icon: 'typescript', color: '#3b82f6' },
     ] },
     { icon: 'layers', title: 'Data & backend', items: [
       { name: 'Firebase', icon: 'firebase', color: '#ffca28' },
       { name: 'API Integration', icon: 'route', color: '#22d3ee' },
       { name: 'Offline Database', icon: 'sqlite', color: '#4aa3df' },
+      { name: 'Push Notifications', icon: 'bell', color: '#fb7185' },
     ] },
     { icon: 'rocket', title: 'Earn & ship', items: [
       { name: 'Google AdMob', icon: 'admob', color: '#ea4335' },
-      { name: 'App Deployment', icon: 'googleplay', color: '#34a853' },
-      { name: 'Android SDK', icon: 'package', color: '#3ddc84' },
+      { name: 'Rewarded & Banner Ads', icon: 'star', color: '#fbbf24' },
+      { name: 'Play Store Release', icon: 'googleplay', color: '#34a853' },
+      { name: 'App Store Release', icon: 'apple', color: 'var(--text)' },
     ] },
     { icon: 'check', title: 'Quality & workflow', items: [
       { name: 'Git', icon: 'git', color: '#f05032' },
       { name: 'Testing & Validation', icon: 'tick', color: '#34f5a6' },
       { name: 'Performance Optimization', icon: 'timer', color: '#fbbf24' },
+      { name: 'Bug Fixing', icon: 'wrench', color: '#38d9ff' },
     ] },
     { icon: 'palette', title: 'Design & growth', items: [
       { name: 'UI / UX', icon: 'palette', color: '#d946ef' },
@@ -56,6 +61,7 @@ export const home = {
       { name: 'Design Thinking', icon: 'bulb', color: '#fbbf24' },
       { name: 'Digital Marketing', icon: 'trend', color: '#38d9ff' },
       { name: 'Problem Solving', icon: 'target', color: '#a78bfa' },
+      { name: 'Social Media Marketing', icon: 'share', color: '#ec4899' },
     ] },
   ],
 

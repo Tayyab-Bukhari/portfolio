@@ -6,7 +6,7 @@ import { home } from '@/data/home';
 
 export default function About() {
   return (
-    <Section id="about" icon="user" eyebrow="About me" title="Apps people enjoy using">
+    <Section id="about" icon="user" eyebrow="About me" title={<>Ideas in. <span className="grad">Apps out.</span></>}>
       <div className="bento">
         <Reveal as="article" className="card big">
           <h3>Who I am</h3>
@@ -15,39 +15,23 @@ export default function About() {
             I've built apps for previous employers including e-commerce, delivery and note-taking apps.
           </p>
           <p>I like working in collaborative teams, solving problems proactively and learning continuously.</p>
+          <p className="where"><Icon name="pin" /> Lahore, Pakistan <span>Local time <Clock timeZone="Asia/Karachi" /></span></p>
         </Reveal>
         <Reveal as="figure" className="photo about-photo" index={1}>
           <img src="/images/about-cutout.png" alt="Syed Tayyab Raza in a navy suit" width="726" height="1086" loading="lazy" />
         </Reveal>
-        <Reveal as="article" className="card" index={2}>
-          <span className="ico"><Icon name="pin" size="28px" /></span>
-          <h3>Lahore, Pakistan</h3>
-          <p>Local time <Clock timeZone="Asia/Karachi" /></p>
-        </Reveal>
-        <Reveal as="article" className="card" index={3}>
-          <span className="ico"><Icon name="graduation" size="28px" /></span>
-          <h3>Education</h3>
-          <p>BS Computer Science, Government College University, Faisalabad</p>
-          <p>Certification: Android Development</p>
-        </Reveal>
-        <Reveal as="article" className="card wide toolbox" index={4}>
-          <h3><Icon name="wrench" /> Toolbox</h3>
-          <p className="toolbox-lead">What I build with, every day.</p>
-          <div className="toolbox-groups">
-            {home.toolbox.map(({ icon, title, wide, items }, group) => (
-              <section key={title} className={`tool-group${wide ? ' wide-group' : ''}`}>
-                <h4><Icon name={icon} /> {title}</h4>
-                <ul>
-                  {items.map(({ name, icon: logo, color }, index) => (
-                    <li key={name} className="tool" style={{ '--tc': color, '--n': group * 3 + index }}>
-                      <span className="tool-ico"><Icon name={logo} size="22px" /></span>
-                      <b>{name}</b>
-                    </li>
-                  ))}
-                </ul>
-              </section>
+        <Reveal as="article" className="card edu" index={2}>
+          <h3><Icon name="graduation" /> Education</h3>
+          <ol className="edu-list">
+            {home.education.map(({ title, place, period }) => (
+              <li key={title}>
+                <p className="date">{period}</p>
+                <b>{title}</b>
+                <span>{place}</span>
+              </li>
             ))}
-          </div>
+          </ol>
+          <p className="edu-cert"><Icon name="check" /> Certification: Android Development</p>
         </Reveal>
       </div>
     </Section>

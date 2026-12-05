@@ -4,7 +4,6 @@ import Planner from '@/components/common/Planner';
 import CursorFX from '@/components/effects/CursorFX';
 import About from '@/components/home/About';
 import Contact from '@/components/home/Contact';
-import Education from '@/components/home/Education';
 import Experience from '@/components/home/Experience';
 import Gallery from '@/components/home/Gallery';
 import Hero from '@/components/home/Hero';
@@ -38,7 +37,6 @@ export default function HomePage() {
       <Projects />
       <Planner page="dev" />
       <Experience />
-      <Education />
       <Gallery />
       <Process />
       <Contact />
