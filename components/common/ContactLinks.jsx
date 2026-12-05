@@ -7,9 +7,9 @@ export default function ContactLinks() {
   const { phone, phoneLabel, email, whatsapp, github, playStore, cv } = site.contact;
   const details = [
     ['linkedin', 'LinkedIn', site.name, site.linkedin],
+    ['github', 'GitHub', 'Tayyab-Bukhari', github],
     ['call', 'Call me', phoneLabel, phone && `tel:${phone}`],
     ['whatsapp', 'WhatsApp me', phone === `+${whatsapp}` ? phoneLabel : `+${whatsapp}`, whatsapp && `https://wa.me/${whatsapp}`],
-    ['github', 'GitHub', 'Tayyab-Bukhari', github],
     ['phone', 'Google Play', 'View my apps', playStore],
     ['book', 'My CV', 'Download', cv],
   ].filter(([, , , href]) => href);
