@@ -27,7 +27,7 @@ const pages = {
 };
 
 /** Footer with a call to action, site links, services and contact details. */
-export default function Footer({ page = 'dev', links = [], switchTo }) {
+export default function Footer({ page = 'dev', links = [], switchTo, base = '' }) {
   const { headline, action, about, listTitle, anchor, items } = pages[page] ?? pages.dev;
   const { phone, phoneLabel, email, whatsapp } = site.contact;
 
@@ -46,12 +46,12 @@ export default function Footer({ page = 'dev', links = [], switchTo }) {
       <div className="wrap">
         <div className="footer-cta">
           <h2>{headline}</h2>
-          <a className="btn primary" href="#contact">{action} <Icon name="arrow" /></a>
+          <a className="btn primary" href={`${base}#contact`}>{action} <Icon name="arrow" /></a>
         </div>
 
         <div className="footer-grid">
           <div className="footer-brand">
-            <a className="logo" href="#home"><Logo /> {site.name}</a>
+            <a className="logo" href={`${base}#home`}><Logo /> {site.name}</a>
             <p>{about}</p>
             <ul className="footer-social">
               {contacts.map(({ icon, label, href }) => (
@@ -65,14 +65,14 @@ export default function Footer({ page = 'dev', links = [], switchTo }) {
           <nav aria-label="Footer">
             <h3>Explore</h3>
             <ul>
-              {links.map(({ id, label }) => <li key={id}><a href={`#${id}`}>{label}</a></li>)}
+              {links.map(({ id, label, href }) => <li key={id}><a href={href ?? `${base}#${id}`}>{label}</a></li>)}
               {switchTo && <li><Link href={switchTo.href} prefetch={false}>{switchTo.label} <Icon name="external" /></Link></li>}
             </ul>
           </nav>
 
           <div>
             <h3>{listTitle}</h3>
-            <ul>{items.map((item) => <li key={item}><a href={anchor}>{item}</a></li>)}</ul>
+            <ul>{items.map((item) => <li key={item}><a href={`${base}${anchor}`}>{item}</a></li>)}</ul>
           </div>
 
           <div>
@@ -88,7 +88,7 @@ export default function Footer({ page = 'dev', links = [], switchTo }) {
 
         <div className="footer-bottom">
           <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
-          <a href="#home">Back to top <Icon name="up" /></a>
+          <a href={base ? '#' : '#home'}>Back to top <Icon name="up" /></a>
         </div>
       </div>
     </footer>

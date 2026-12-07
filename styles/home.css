@@ -456,3 +456,36 @@
   .hero .cta .btn { width: 100%; padding-inline: 10px; }
   .hero .cta .btn:nth-child(2) { grid-column: 1 / -1; order: 3; }
 }
+
+/* ----- Moments: gallery grid and lightbox ----- */
+.moments { --rowh: 300px; }
+/* Each photo keeps its own shape. A row's photos grow in proportion to their width-to-height ratio (--r), so they all end up the same height and nothing is cropped. */
+.moments-grid { display: flex; flex-wrap: wrap; gap: 18px; }
+.moment { position: relative; flex: calc(var(--r) * 100) 1 calc(var(--r) * var(--rowh)); min-width: 0; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--border); }
+.moment button { display: block; position: relative; width: 100%; padding: 0; border: 0; background: var(--surface); cursor: zoom-in; overflow: hidden; border-radius: inherit; }
+.moment img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); object-fit: cover; transition: scale .7s cubic-bezier(.2, .8, .2, 1); }
+.moment button:hover img, .moment button:focus-visible img { scale: 1.05; }
+.moment button:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.moment-cap { position: absolute; inset: auto 0 0; padding: 46px 18px 14px; text-align: left; color: #fff; font: 600 .95rem 'Inter', sans-serif; background: linear-gradient(transparent, rgba(0, 0, 0, .78)); opacity: 0; translate: 0 8px; transition: opacity .3s, translate .3s; }
+.moment button:hover .moment-cap, .moment button:focus-visible .moment-cap { opacity: 1; translate: 0 0; }
+@media (hover: none) { .moment-cap { opacity: 1; translate: 0 0; padding-top: 34px; font-size: .82rem; } }
+.moments + .cta { margin-top: 30px; }
+@media (max-width: 960px) { .moments { --rowh: 260px; } .moments-grid { gap: 14px; } }
+@media (max-width: 560px) { .moments { --rowh: 360px; } .moments-grid { gap: 12px; } .moment-cap { padding: 30px 10px 10px; font-size: .74rem; } }
+
+.lightbox { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: 18px; background: rgba(3, 7, 14, .88); animation: lb-in .25s ease; }
+.lightbox figure { display: grid; gap: 12px; max-width: min(1000px, 100%); margin: 0; justify-items: center; }
+.lightbox img { max-width: 100%; max-height: 74vh; width: auto; height: auto; border-radius: 16px; box-shadow: 0 30px 80px -20px #000; animation: lb-pop .35s cubic-bezier(.2, .8, .2, 1); }
+.lightbox figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; color: #fff; font-weight: 600; text-align: center; }
+.lightbox figcaption small { color: rgba(255, 255, 255, .6); font-weight: 500; }
+.lb-btn { position: absolute; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .3); background: rgba(255, 255, 255, .12); color: #fff; font-size: 1.2rem; cursor: pointer; transition: background .2s, scale .2s; }
+.lb-btn:hover { background: rgba(255, 255, 255, .26); scale: 1.08; }
+.lb-close { top: 16px; right: 16px; }
+.lb-prev, .lb-next { top: 50%; translate: 0 -50%; }
+.lb-prev { left: 14px; rotate: 180deg; }
+.lb-next { right: 14px; }
+@media (max-width: 560px) { .lb-prev, .lb-next { top: auto; bottom: 18px; translate: none; } .lightbox img { max-height: 66vh; } }
+@keyframes lb-in { from { opacity: 0; } }
+@keyframes lb-pop { from { opacity: 0; scale: .94; } }
+.photo-link { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .35); color: #fff; font-size: .82rem; font-weight: 600; transition: background .25s, translate .25s; }
+.photo-link:hover { background: rgba(255, 255, 255, .28); translate: 0 -2px; }

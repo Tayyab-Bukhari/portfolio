@@ -10,14 +10,14 @@ import Icon from '@/components/common/Icon';
 // One outline icon per section, so the menu reads like an app's tab bar.
 const ICONS = {
   about: 'user', services: 'layers', projects: 'rocket', experience: 'briefcase', contact: 'send',
-  industries: 'building', ubereats: 'utensils', strategy: 'compass', playbooks: 'list',
+  moments: 'camera', industries: 'building', ubereats: 'utensils', strategy: 'compass', playbooks: 'list',
 };
 
 /**
  * Navigation: a floating "app dock" on large screens and a bottom tab bar on phones.
  * A glowing marker slides to the section you are reading, and a thin bar shows scroll progress.
  */
-export default function Header({ links, switchTo }) {
+export default function Header({ links, switchTo, base = '' }) {
   const [active, setActive] = useState('');
   const progress = useRef(null);
   const dock = useRef(null);
@@ -67,7 +67,7 @@ export default function Header({ links, switchTo }) {
     <>
       <div ref={progress} className="progress" aria-hidden="true" />
       <header className="nav">
-        <a className="logo" href="#home"><Logo /> {site.shortName}</a>
+        <a className="logo" href={`${base}#home`}><Logo /> {site.shortName}</a>
         <div className="nav-actions">
           <ThemeToggle />
         </div>
@@ -75,8 +75,8 @@ export default function Header({ links, switchTo }) {
       <nav id="menu" aria-label="Main">
         <div ref={dock} className="dock">
           <span className="dock-marker" aria-hidden="true" />
-          {links.map(({ id, label }) => (
-            <a key={id} href={`#${id}`} className={active === id ? 'active' : ''} aria-current={active === id ? 'true' : undefined}>
+          {links.map(({ id, label, href }) => (
+            <a key={id} href={href ?? `${base}#${id}`} className={active === id ? 'active' : ''} aria-current={active === id ? 'true' : undefined}>
               <Icon name={ICONS[id] || 'sparkles'} />
               <span>{label}</span>
             </a>

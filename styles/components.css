@@ -73,7 +73,7 @@
 /* The menu sits over the middle of the top bar. */
 #menu { position: fixed; top: 14px; left: 0; right: 0; z-index: 52; display: flex; justify-content: center; align-items: center; height: 64px; pointer-events: none; }
 .dock { position: relative; display: flex; align-items: center; gap: 2px; padding: 5px; border-radius: 999px; border: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 80%, var(--bg)); pointer-events: auto; }
-.dock a { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; padding: 8px 15px; border-radius: 999px; color: var(--muted); font-size: .9rem; white-space: nowrap; transition: color .25s; }
+.dock a { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border-radius: 999px; color: var(--muted); font-size: .9rem; white-space: nowrap; transition: color .25s; }
 .dock a .icon { font-size: 1.1rem; transition: translate .3s cubic-bezier(.3, 1.6, .5, 1), scale .3s cubic-bezier(.3, 1.6, .5, 1), color .25s; }
 .dock a:hover, .dock a.active { color: var(--text); }
 .dock a.active .icon { color: var(--accent); }
@@ -87,7 +87,7 @@
 html:not(.js) .dock-marker { display: none; }
 
 /* Between phone and desktop widths only the current section keeps its label. */
-@media (max-width: 1100px) and (min-width: 761px) {
+@media (max-width: 1380px) and (min-width: 761px) {
   .dock a { padding: 8px 12px; }
   .dock a:not(.active):not(.nav-switch) span { display: none; }
 }
