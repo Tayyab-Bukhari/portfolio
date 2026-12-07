@@ -239,9 +239,12 @@ export const home = {
     { title: 'Digital Marketing Course', place: 'DigiSkills', period: '2020' },
   ],
 
+  // Photos for the Moments gallery. They are shown whole, side by side, each row sharing one height.
+  // `featured` ones appear on the home page, and all of them on /moments. `href` adds a link button.
   gallery: [
-    { src: '/images/preesoft-event.jpg', alt: 'Two people holding a Preesoft box on stage', caption: 'At a Preesoft event', width: 1200, height: 907 },
-    { src: '/images/speaking.jpg', alt: 'Tayyab speaking at a podium', caption: 'Speaking at Four Points by Sheraton', width: 800, height: 1200 },
+    { src: '/images/preesoft-event.jpg', alt: 'Two people holding a Preesoft box on stage', caption: 'At a Preesoft event', width: 1200, height: 907, featured: true },
+    { src: '/images/speaking.jpg', alt: 'Tayyab speaking at a podium', caption: 'Speaking at Four Points by Sheraton', width: 800, height: 1200, featured: true },
+    { src: '/images/preesoft-10k.jpg', alt: 'The Preesoft team celebrating 10,000 followers on LinkedIn with balloons and a cake', caption: 'Celebrating 10K on LinkedIn with the Preesoft team', width: 1800, height: 1125, href: 'https://lnkd.in/p/dh3p6TSg', linkLabel: 'View the post on LinkedIn', featured: true },
   ],
 
   process: [
