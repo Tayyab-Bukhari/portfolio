@@ -198,6 +198,7 @@ const apps = [
   },
   projectTopic('Field Operations', ['field operations', 'field ops', 'field app']),
   projectTopic('Social Networking', ['social networking', 'social app', 'chat app']),
+  projectTopic('Red Hawk', ['red hawk', 'redhawk', 'security app', 'surveillance', 'cctv']),
   projectTopic('Lifemaster', ['lifemaster', 'life master', 'reminder app', 'reminders app', 'productivity app', 'student app', 'habit']),
   projectTopic('Salon Management', ['salon app', 'salon management', 'barber', 'barbar', 'booking app', 'slot booking']),
   projectTopic('Quiz Game', ['quiz', 'quiz game', 'trivia', 'quiz app', 'game app', 'admob']),

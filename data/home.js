@@ -116,6 +116,23 @@ export const home = {
       ],
     },
     {
+      title: 'Red Hawk — Security App',
+      period: 'Android · Security and surveillance',
+      text: 'The app of Red Hawk, a private security firm offering 24-hour live CCTV surveillance for businesses. Owners get real-time alerts from their sites, chat in groups for each location and open daily reports, so they can step away without worrying about the business.',
+      tags: ['Android', 'Security', 'Notifications', 'Chat'],
+      highlights: ['Real-time alerts and updates from each site', 'Group chat for every location', 'Daily video reports, reports and time sheets', 'Dashboard with quote requests and complaints'],
+      badges: [{ icon: 'bell', label: 'Live alerts' }, { icon: 'chat', label: 'Group chat' }],
+      shots: [
+        { src: '/images/projects/redhawk-home.jpg', alt: 'Home dashboard of the security app' },
+        { src: '/images/projects/redhawk-alerts.jpg', alt: 'Real-time notifications from monitored sites' },
+        { src: '/images/projects/redhawk-chat.jpg', alt: 'Group chat for one location in the security app' },
+      ],
+      colors: ['#ef4444', '#7f1d1d'],
+      links: [
+        { label: 'Google Play', url: 'https://play.google.com/store/apps/details?id=com.redhawk.inc' },
+      ],
+    },
+    {
       title: 'Lifemaster — Reminder App',
       period: 'IOS app · Released April 2022',
       text: 'A life management and productivity app for students on IOS. Colour-coded modules bring homework, timetable, calendar, reminders, notes, habits and creative projects together in one place, with a Today page that shows what is done and what is left.',
